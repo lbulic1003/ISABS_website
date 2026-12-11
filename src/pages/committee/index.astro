@@ -76,7 +76,7 @@ const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0
       <h2 class="h">2026 ISABS Organizing Committee</h2>
       {organizing.map((g, i) => (
         <details class="disclosure" id={slug(g.title)} open={i === 0}>
-          <summary>{i === 0 ? 'Organizing Committee' : g.title} <span class="count">{g.members.length}</span></summary>
+          <summary>{i === 0 ? 'Zagreb' : g.title} <span class="count">{g.members.length}</span></summary>
           <div class="disclosure-body">
             <ul class="people">
               {sorted(g).map((m) => <li><strong>{m.name}{m.role && <em>, {m.role}</em>}</strong><span>{m.affiliation}</span></li>)}

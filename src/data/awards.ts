@@ -6,7 +6,7 @@ export type AwardYear = { year: number; lists: RecipientList[] };
 
 const MSYIA = 'Moses Schanfield Young Investigator Award';
 const YIA = 'Young Investigator Award';
-const FSA = 'High School Student Future Scientist Award';
+const FSA = 'ISABS Future Scientist Award';
 
 export const awardYears: AwardYear[] = [
   {
@@ -126,7 +126,7 @@ export const awardYears: AwardYear[] = [
         ],
       },
       {
-        title: 'Future Scientist Award',
+        title: FSA,
         recipients: [
           { names: 'Filip Bognar', detail: 'XV. Gymnasium, Zagreb, Croatia' },
           { names: 'Lovro Jančić', detail: 'Karlovac Gymnasium, Karlovac, Croatia' },

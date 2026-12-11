@@ -274,7 +274,7 @@ export const committee: Group[] = [
     ]
   },
   {
-    "title": "ISABS Young Investigator Programme Committee",
+    "title": "Young Investigator Award Committee",
     "members": [
       {
         "name": "Šimun Anđelinović",
@@ -780,10 +780,6 @@ export const committee: Group[] = [
         "affiliation": "Clinical Hospital Centre Rijeka, Rijeka, Croatia"
       }
     ]
-  },
-  {
-    "title": "Conference Technical Organizer",
-    "members": []
   }
 ];
 
