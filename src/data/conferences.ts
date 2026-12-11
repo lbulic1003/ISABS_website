@@ -56,7 +56,7 @@ export const conferences: Conference[] = [
     title: '12th ISABS Conference on Forensic and Anthropological Genetics and Mayo Clinic Lectures in Individualized Medicine',
     place: 'Dubrovnik', dates: 'June 22–27, 2022',
     logo: logo(12), href: href('12th'),
-    docs: [f(12, 'program', 'Conference Program', '1.7 MB'), book(12, '6.4 MB'), brochure(12, '4.1 MB'), f(12, 'floor-layout', 'Floor Layout', '0.2 MB')],
+    docs: [book(12, '6.4 MB'), brochure(12, '4.1 MB')],
   },
   {
     n: 11, ordinal: '11th', year: 2019,
