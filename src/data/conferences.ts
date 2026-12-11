@@ -38,14 +38,10 @@ export const conferences: Conference[] = [
     title: '14th ISABS and Mayo Clinic Conference: Advances in Application of Artificial Intelligence in Precision Medicine',
     place: 'Dubrovnik', dates: 'June 15–19, 2026', venue: 'Hotel Dubrovnik Palace',
     logo: '/img/conferences/c14.svg', href: href('14th'),
-    docs: [
-      f(14, 'program', 'Conference Program', '4.6 MB'),
-      book(14, '13.3 MB'),
-      brochure(14, '5.6 MB'),
-      f(14, 'layout', 'Conference Layout', '0.2 MB'),
-      f(14, 'technology-transfer-program', 'Technology Transfer project conference program', '0.4 MB'),
-      f(14, 'sponsorship-guidelines', 'Sponsorship guidelines', '0.7 MB'),
-    ],
+    // Same two documents as the other conferences. The program, layout, technology transfer
+    // program and sponsorship guidelines PDFs stay in public/docs/conferences/ because old
+    // isabs.hr links redirect to them (and the Support page links the sponsorship guidelines).
+    docs: [book(14, '13.3 MB'), brochure(14, '5.6 MB')],
   },
   {
     n: 13, ordinal: '13th', year: 2024,
