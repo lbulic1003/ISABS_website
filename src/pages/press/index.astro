@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import YouTube from '../../components/YouTube.astro';
+import { pressByYear, pressVideos } from '../../data/press';
+
+const empty = pressByYear.length === 0 && pressVideos.length === 0;
+---
+<Base title="ISABS in the media" description="Articles, interviews and TV coverage of ISABS and its conferences.">
+  <PageHeader eyebrow="News & Media" title="ISABS in the media" lead="Articles, interviews and TV coverage of ISABS and its conferences." />
+
+  <section class="section">
+    <div class="wrap">
+      {empty && <p class="empty">Media coverage will be listed here.</p>}
+
+      {pressVideos.length > 0 && (
+        <>
+          <h2>Videos</h2>
+          <div class="grid grid-2">{pressVideos.map((v) => <div><YouTube id={v.id} title={v.title} /></div>)}</div>
+        </>
+      )}
+
+      {pressByYear.length > 0 && (
+        <>
+          <h2 class="articles-h">Articles</h2>
+          {pressByYear.map((y) => (
+            <section class="year">
+              <h3>{y.year}</h3>
+              <ul class="articles">
+                {y.items.map((a) => <li>{a.url ? <a href={a.url} rel="noopener">{a.title}</a> : a.title}</li>)}
+              </ul>
+            </section>
+          ))}
+        </>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .empty { color: var(--muted); font-size: 1.1rem; }
+  .articles-h { margin-top: 3rem; }
+  .year h3 { margin-top: 1.5rem; }
+  .articles { padding-left: 1.1em; margin: 0; }
+  .articles li { margin-bottom: 0.45rem; }
+</style>

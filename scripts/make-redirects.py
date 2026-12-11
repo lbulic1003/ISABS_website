@@ -61,7 +61,7 @@ MOVED_FILES = {
 }
 
 # Old pages that exist at the same path on the new site.
-SAME = {"/", "/about/", "/committee/", "/about/awards/", "/membership/", "/croatian-medical-journal/", "/contacts/"}
+SAME = {"/", "/about/", "/committee/", "/about/awards/", "/membership/", "/news/", "/press/", "/croatian-medical-journal/", "/contacts/"}
 
 # Whole old folders that now live only on the archive (files and WordPress listings).
 ARCHIVE_PREFIXES = [

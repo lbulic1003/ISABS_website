@@ -56,6 +56,14 @@ export const nav: NavItem[] = [
     ],
   },
   { label: 'Nobel Spirit', href: '/nobel-spirit/' },
+  {
+    label: 'News & Media',
+    href: '/news/',
+    children: [
+      { label: 'News', href: '/news/' },
+      { label: 'In the media', href: '/press/' },
+    ],
+  },
   { label: 'CMJ', href: '/croatian-medical-journal/' },
   { label: 'Contact', href: '/contacts/' },
 ];

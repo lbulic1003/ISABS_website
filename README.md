@@ -2,7 +2,7 @@
 
 Website of the International Society for Applied Biological Sciences (ISABS). Static site built with [Astro](https://astro.build), English only.
 
-The previous WordPress site is kept as a frozen static copy at **archive.isabs.hr**. The new site does not link to it. Old URLs redirect to their new page; old pages with no equivalent (news, press, photo gallery, past travel and registration information) redirect to the same path on the archive.
+The previous WordPress site is kept as a frozen static copy at **archive.isabs.hr**. The new site does not link to it. Old URLs redirect to their new page; old pages with no equivalent (old news posts, photo gallery, past travel and registration information) redirect to the same path on the archive.
 
 ## Working on the site
 
@@ -16,7 +16,8 @@ npm run build    # static output in dist/
 
 | Path | What |
 | --- | --- |
-| `src/data/` | Content as typed data: site details and navigation, conferences (titles, dates, documents), committee, speakers, awards, sponsors |
+| `src/data/` | Content as typed data: site details and navigation, conferences (titles, dates, documents), committee, speakers, awards, sponsors, media coverage (`press.ts`, empty for now) |
+| `src/content/news/` | News posts (Markdown, one file per post; empty for now). Posts appear on /news/ and on the home page automatically |
 | `src/content/conferences/` | One Markdown file per conference, 1st–14th (`cNN.md`), all with the same sections: About the conference, Organizers, Program, Invited speakers |
 | `src/pages/` | One file per page; URLs follow the folder structure |
 | `src/layouts/`, `src/components/` | Page frame (header, footer) and shared parts |
