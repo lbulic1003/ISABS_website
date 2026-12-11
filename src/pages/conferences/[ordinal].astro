@@ -49,7 +49,6 @@ const older = conferences[i + 1];
             <dt>Year</dt><dd>{c.year}</dd>
             {c.place && <><dt>Place</dt><dd>{c.place}{c.venue && <><br /><span class="meta">{c.venue}</span></>}</dd></>}
             {c.dates && <><dt>Dates</dt><dd>{c.dates}</dd></>}
-            {c.participants && <><dt>Participants</dt><dd>{c.participants.toLocaleString('en-US')}{c.countries && <> from {c.countries} countries</>}</dd></>}
           </dl>
         </div>
         <div class="card">
@@ -109,7 +108,7 @@ const older = conferences[i + 1];
   .layout { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: 3.5rem; align-items: start; }
   .side { display: grid; gap: 1.25rem; position: sticky; top: 6.5rem; }
   .logo { width: 88px; height: 88px; object-fit: contain; border-radius: 8px; margin-bottom: 1rem; }
-  .glance dl { margin: 0; font-size: 0.92rem; display: grid; grid-template-columns: 5.6rem 1fr; gap: 0.45rem 0.75rem; }
+  .glance dl { margin: 0; font-size: 0.92rem; display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.45rem 0.75rem; }
   .glance dt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 0.2rem; }
   .glance dd { margin: 0; font-weight: 500; line-height: 1.35; }
   .side-h { font-size: 1.05rem; margin-bottom: 0.5rem; }
