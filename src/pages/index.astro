@@ -1,10 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { partners, stats } from '../data/site';
-import { current, pastConferences } from '../data/conferences';
-import { getNews } from '../lib/news';
+import { latest, latestExtras, pastConferences } from '../data/conferences';
 
-const news = getNews().slice(0, 3);
 const recent = pastConferences.slice(0, 6);
 ---
 <Base>
@@ -33,13 +31,13 @@ const recent = pastConferences.slice(0, 6);
   <section class="section">
     <div class="wrap feature">
       <div>
-        <p class="eyebrow">Latest conference · {current.dates}</p>
+        <p class="eyebrow">Latest conference · {latest.dates}</p>
         <h2>14th ISABS and Mayo Clinic Conference</h2>
-        <p class="feature-title">{current.shortTitle}</p>
-        <p>Held at the {current.venue}, {current.place}, with the {current.satellite}, Nobel Prize laureate lectures and the fifth Nobel Spirit session.</p>
+        <p class="feature-title">{latestExtras.shortTitle}</p>
+        <p>Held at the {latest.venue}, {latest.place}, with the {latestExtras.satellite}, Nobel Prize laureate lectures and the fifth Nobel Spirit session.</p>
         <ul class="doc-links">
-          {current.documents.slice(0, 2).map((d) => <li><a href={d.href}>{d.label} <span class="meta">(PDF, {d.size})</span></a></li>)}
-          <li><a href="/conferences/14th/speakers/">Invited speakers</a></li>
+          {latest.docs.slice(0, 2).map((d) => <li><a href={d.href}>{d.label} <span class="meta">(PDF, {d.size})</span></a></li>)}
+          <li><a href="/conferences/14th/#invited-speakers">Invited speakers</a></li>
           <li><a href="/about/awards/">2026 award recipients</a></li>
         </ul>
         <a class="btn" href="/conferences/14th/">Conference overview</a>
@@ -62,22 +60,6 @@ const recent = pastConferences.slice(0, 6);
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>News</h2>
-        <a class="more" href="/news/">All news</a>
-      </div>
-      <div class="grid grid-3">
-        {news.map((n) => (
-          <a class="card news-card" href={n.href}>
-            {n.dateLabel && <p class="meta">{n.dateLabel}</p>}
-            <h3>{n.title}</h3>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <section class="section section--soft">
     <div class="wrap">
@@ -167,8 +149,6 @@ const recent = pastConferences.slice(0, 6);
   .rounded { border-radius: var(--radius); }
   @media (max-width: 52rem) { .feature, .split { grid-template-columns: 1fr; gap: 2rem; } }
 
-  .news-card h3 { font-size: 1.1rem; margin: 0; }
-  .news-card .meta { margin-bottom: 0.5rem; }
 
   .conf { display: flex; gap: 1rem; align-items: flex-start; }
   .conf img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; border-radius: 4px; }

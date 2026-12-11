@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { current, pastConferences } from '../../data/conferences';
+import { latest, latestExtras, pastConferences, whereWhen } from '../../data/conferences';
 ---
 <Base title="Conferences" description="The ISABS conference series: biennial international conferences on applied genetics and precision medicine, held in Croatia since 1997.">
   <PageHeader
@@ -15,10 +15,10 @@ import { current, pastConferences } from '../../data/conferences';
       <a class="current card" href="/conferences/14th/">
         <img src="/img/14th-banner.webp" alt="" width="1732" height="657" />
         <div class="current-body">
-          <p class="eyebrow">Latest · {current.dates}</p>
-          <h2>{current.ordinal} ISABS and Mayo Clinic Conference</h2>
-          <p class="title">{current.shortTitle}</p>
-          <p class="meta">{current.venue}, {current.place}</p>
+          <p class="eyebrow">Latest · {latest.dates}</p>
+          <h2>{latest.ordinal} ISABS and Mayo Clinic Conference</h2>
+          <p class="title">{latestExtras.shortTitle}</p>
+          <p class="meta">{latest.venue}, {latest.place}</p>
           <span class="more">Conference overview</span>
         </div>
       </a>
@@ -40,7 +40,7 @@ import { current, pastConferences } from '../../data/conferences';
               <span class="text">
                 <span class="ord">{c.ordinal} Conference</span>
                 <span class="name">{c.title}</span>
-                {c.where && <span class="where">{c.where}</span>}
+                {(c.place || c.dates) && <span class="where">{whereWhen(c)}</span>}
               </span>
               <span class="go" aria-hidden="true">→</span>
             </a>

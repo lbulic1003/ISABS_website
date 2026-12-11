@@ -26,33 +26,20 @@ MOVED = {
     "/moses-schanfield-young-investigator-award-yia/": "/about/awards/#msyia",
     "/nobel-spirit-session/": "/nobel-spirit/",
     "/welcome/": "/conferences/14th/",
-    "/14th-isabs-conference-topics/": "/conferences/14th/#topics",
-    "/14th-conference-invited-speakers/": "/conferences/14th/speakers/",
-    "/conference-program/": "/conferences/14th/#documents",
-    "/book-of-abstracts/": "/conferences/14th/#documents",
-    "/conference-layout/": "/conferences/14th/#documents",
+    "/14th-isabs-conference-topics/": "/conferences/14th/#program",
+    "/14th-conference-invited-speakers/": "/conferences/14th/#invited-speakers",
+    "/conference-program/": "/docs/conferences/14-program.pdf",
+    "/book-of-abstracts/": "/docs/conferences/14-book-of-abstracts.pdf",
+    "/conference-layout/": "/docs/conferences/14-layout.pdf",
     "/isabs-2026-video/": "/conferences/14th/#video",
-    "/sponsors/": "/conferences/14th/#sponsors",
-    "/satellite/": "/conferences/14th/satellite-events/",
-    "/9th-croatian-human-genetics-conference/": "/conferences/14th/satellite-events/#chgc",
-    "/2nd-croatian-personalized-precision-medicine-conference/": "/conferences/14th/satellite-events/#cppmc",
-    "/international-regenerative-medicine-experts-society-iarmes/": "/conferences/14th/satellite-events/#iarmes",
-    "/european-olympic-committees-medical-commission/": "/conferences/14th/satellite-events/#eoc",
-    "/inflammaging-in-clinical-practice/": "/conferences/14th/satellite-events/#inflammaging",
-    "/biochemical-and-genetic-pathways-to-anterior-cruciate-ligament-injuries-a-new-framework-for-injury-prevention/": "/conferences/14th/satellite-events/#technology-transfer",
-    "/14th-isabs-and-mayo-clinic-conference-featured-in-lijecnicke-novine/": "/news/14th-conference-in-lijecnicke-novine/",
-    "/dragan-primorac-a-profile-of-a-pioneer-in-the-future-of-personalized-medicine-eu-reporter/": "/news/dragan-primorac-profile-eu-reporter/",
-    "/aafs-and-its-associated-academy-isabs-continuing-an-outstanding-collaboration/": "/news/aafs-and-isabs-collaboration/",
-    "/harald-zur-hausen-1936-2023-great-loss-for-the-isabs-and-the-entire-scientific-community/": "/news/harald-zur-hausen-1936-2023/",
-    "/4496/": "/news/dragan-primorac-excellence-in-all-segments/",
-    "/pharmacogenetics-in-clinical-practice/": "/news/pharmacogenetics-in-clinical-practice/",
-    "/the-american-academy-of-forensic-sciences-launched-aafs-connect-new-video-platform/": "/news/aafs-connect-video-platform/",
-    "/croatian-premier-tennis-event-and-isabs-together-against-covid-19/": "/news/croatian-premier-tennis-against-covid-19/",
-    "/covid-19-disease-myth-and-reality/": "/news/covid-19-disease-myth-and-reality/",
-    "/plenkovic-welcomed-an-american-nobel-prize-winner-of-croatian-origin-who-is-responsible-for-one-of-the-most-important-discoveries-in-medicine-history-this-was-modrichs-first-visit-to-the-hom/": "/news/plenkovic-welcomes-paul-modrich/",
-    "/special-issue-of-genes-stem-cells-application-in-clinical-practice-advances-and-challenges/": "/news/genes-special-issue-stem-cells/",
-    "/american-academy-of-forensic-sciences-presents-one-of-most-significant-awards-to-prof-dragan-primorac-md-phd/": "/news/aafs-award-to-dragan-primorac/",
-    "/mayo-clinic-ranked-1-in-the-nation/": "/news/mayo-clinic-ranked-1/",
+    "/sponsors/": "/conferences/14th/#partners-and-sponsors",
+    "/satellite/": "/conferences/14th/#satellite-events",
+    "/9th-croatian-human-genetics-conference/": "/conferences/14th/#satellite-events",
+    "/2nd-croatian-personalized-precision-medicine-conference/": "/conferences/14th/#satellite-events",
+    "/international-regenerative-medicine-experts-society-iarmes/": "/conferences/14th/#satellite-events",
+    "/european-olympic-committees-medical-commission/": "/conferences/14th/#satellite-events",
+    "/inflammaging-in-clinical-practice/": "/conferences/14th/#satellite-events",
+    "/biochemical-and-genetic-pathways-to-anterior-cruciate-ligament-injuries-a-new-framework-for-injury-prevention/": "/conferences/14th/#satellite-events",
 }
 
 # Past conference pages.
@@ -66,15 +53,15 @@ MOVED["/12th-conference-invited-speakers/"] = "/conferences/12th/"
 # conference books of abstracts and brochures).
 MOVED_FILES = {
     "/doc/ISABS_bylaws.pdf": "/docs/isabs-bylaws.pdf",
-    "/wp-content/uploads/2026/06/ISABS-2026-BOOK.pdf": "/docs/isabs-2026-book-of-abstracts.pdf",
-    "/wp-content/uploads/2026/06/ISABS-14-program-v38.pdf": "/docs/isabs-2026-conference-program.pdf",
-    "/wp-content/uploads/2026/06/ISABS-14-layout-v11.pdf": "/docs/isabs-2026-conference-layout.pdf",
-    "/wp-content/uploads/2025/10/Sponsors.pdf": "/docs/isabs-2026-sponsorship-guidelines.pdf",
-    "/wp-content/uploads/2026/06/PROGRAM-Biochemical-and-Genetic-Pathways.pdf": "/docs/isabs-2026-technology-transfer-program.pdf",
+    "/wp-content/uploads/2026/06/ISABS-2026-BOOK.pdf": "/docs/conferences/14-book-of-abstracts.pdf",
+    "/wp-content/uploads/2026/06/ISABS-14-program-v38.pdf": "/docs/conferences/14-program.pdf",
+    "/wp-content/uploads/2026/06/ISABS-14-layout-v11.pdf": "/docs/conferences/14-layout.pdf",
+    "/wp-content/uploads/2025/10/Sponsors.pdf": "/docs/conferences/14-sponsorship-guidelines.pdf",
+    "/wp-content/uploads/2026/06/PROGRAM-Biochemical-and-Genetic-Pathways.pdf": "/docs/conferences/14-technology-transfer-program.pdf",
 }
 
 # Old pages that exist at the same path on the new site.
-SAME = {"/", "/about/", "/committee/", "/about/awards/", "/membership/", "/press/", "/croatian-medical-journal/", "/contacts/"}
+SAME = {"/", "/about/", "/committee/", "/about/awards/", "/membership/", "/croatian-medical-journal/", "/contacts/"}
 
 # Whole old folders that now live only on the archive (files and WordPress listings).
 ARCHIVE_PREFIXES = [
@@ -82,8 +69,6 @@ ARCHIVE_PREFIXES = [
     "past_conferences", "category", "tag", "author", "photo-gallery", "bwg_gallery", "bwg_album",
 ]
 
-# "/news/" was a post on the old site; on the new site it is the news index, so it stays.
-SAME.add("/news/")
 
 
 MOVED_FILES.update(json.loads((ROOT / "scripts" / "moved-files.json").read_text()))

@@ -52,20 +52,10 @@ export const nav: NavItem[] = [
     href: '/conferences/',
     children: [
       { label: '14th Conference (2026)', href: '/conferences/14th/' },
-      { label: 'Invited speakers 2026', href: '/conferences/14th/speakers/' },
-      { label: '2026 satellite events', href: '/conferences/14th/satellite-events/' },
-      { label: 'Past conferences', href: '/conferences/#past' },
+      { label: 'All conferences', href: '/conferences/' },
     ],
   },
   { label: 'Nobel Spirit', href: '/nobel-spirit/' },
-  {
-    label: 'News & Media',
-    href: '/news/',
-    children: [
-      { label: 'News', href: '/news/' },
-      { label: 'In the media', href: '/press/' },
-    ],
-  },
   { label: 'CMJ', href: '/croatian-medical-journal/' },
   { label: 'Contact', href: '/contacts/' },
 ];
