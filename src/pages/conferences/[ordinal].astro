@@ -1,0 +1,83 @@
+---
+// Pages for past conferences (1st–13th). Content: src/content/conferences/cNN.md
+import type { MarkdownInstance } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { pastConferences, type PastConference } from '../../data/conferences';
+
+const files = import.meta.glob<MarkdownInstance<Record<string, never>>>('../../content/conferences/*.md', { eager: true });
+
+export function getStaticPaths() {
+  return pastConferences.map((c) => ({ params: { ordinal: c.ordinal }, props: { c } }));
+}
+
+const { c } = Astro.props as { c: PastConference };
+const file = files[`../../content/conferences/c${String(c.n).padStart(2, '0')}.md`];
+const Content = file.Content;
+const i = pastConferences.findIndex((x) => x.n === c.n);
+const newer = pastConferences[i - 1];
+const older = pastConferences[i + 1];
+const next = newer ?? { ordinal: '14th', year: 2026, href: '/conferences/14th/' };
+---
+<Base title={`${c.ordinal} ISABS Conference (${c.year})`} description={`${c.title}${c.where ? `, ${c.where}` : `, ${c.year}`}.`}>
+  <PageHeader
+    eyebrow={`${c.ordinal} Conference · ${c.where ?? c.year}`}
+    title={c.title}
+    crumbs={[{ label: 'Conferences', href: '/conferences/' }]}
+  />
+
+  <section class="section">
+    <div class="wrap layout">
+      <div class="prose conf-body">
+        <Content />
+      </div>
+      <aside class="side">
+        <img src={c.logo} alt={`${c.ordinal} ISABS Conference logo`} class="logo" width="120" height="120" />
+        <div class="card">
+          <h3>Documents</h3>
+          <ul class="docs">
+            {c.docs.map((d) => (
+              <li><a href={d.href}><span class="pdf">PDF</span>{d.label}</a><span class="meta">{d.size}</span></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="section section--soft section--tight" aria-label="Other conferences">
+    <div class="wrap pager">
+      {older ? <a href={older.href} class="card"><span class="meta">← Previous</span><strong>{older.ordinal} Conference · {older.year}</strong></a> : <span></span>}
+      <a href="/conferences/#past" class="all more">All conferences</a>
+      <a href={next.href} class="card right"><span class="meta">Next →</span><strong>{next.ordinal} Conference · {next.year}</strong></a>
+    </div>
+  </nav>
+</Base>
+
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 4rem; align-items: start; }
+  .side { display: grid; gap: 1.25rem; position: sticky; top: 6.5rem; }
+  .logo { width: 110px; border-radius: 4px; }
+  .side h3 { font-size: 1.1rem; }
+  .docs { list-style: none; padding: 0; margin: 0; }
+  .docs li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+  .docs li:last-child { border-bottom: 0; }
+  .docs a { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; }
+  .docs .meta { white-space: nowrap; }
+  .pdf { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em; color: #fff; background: var(--red); border-radius: 3px; padding: 0.1rem 0.35rem; }
+
+  .conf-body { max-width: none; }
+  .conf-body :global(h2) { font-size: 1.6rem; margin-top: 2.2em; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .conf-body :global(h2:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+  .conf-body :global(h3) { font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--red); margin: 2em 0 0.75em; }
+  .conf-body :global(ul) { padding-left: 0; list-style: none; }
+  .conf-body :global(li) { padding: 0.45rem 0; border-bottom: 1px solid var(--line); margin: 0; font-size: 0.98rem; }
+  .conf-body :global(li strong) { color: var(--navy-deep); }
+
+  .pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; }
+  .pager .card { display: flex; flex-direction: column; padding: 1rem 1.25rem; text-decoration: none; }
+  .pager .right { text-align: right; }
+  .pager strong { color: var(--navy-deep); }
+  @media (max-width: 56rem) { .layout { grid-template-columns: 1fr; gap: 2rem; } .side { position: static; order: -1; grid-template-columns: auto 1fr; align-items: start; } }
+  @media (max-width: 40rem) { .pager { grid-template-columns: 1fr 1fr; } .pager .all { display: none; } .side { grid-template-columns: 1fr; } }
+</style>

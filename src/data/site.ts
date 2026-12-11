@@ -5,7 +5,6 @@ export const site = {
   name: 'International Society for Applied Biological Sciences',
   short: 'ISABS',
   url: 'https://isabs.hr',
-  archiveUrl: 'https://archive.isabs.hr',
   description:
     'ISABS is a non-profit society promoting research, development and education in molecular biology applied to clinical and molecular medicine, forensic and anthropological genetics, and biotechnology.',
 };

@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
 ---
 <Base title="Page not found" noindex>
   <section class="section">
@@ -8,7 +7,7 @@ import { site } from '../data/site';
       <p class="eyebrow">404</p>
       <h1>Page not found</h1>
       <p class="lead">The page you are looking for does not exist or has moved.</p>
-      <p>ISABS has a new website. Pages from the old website, including past conferences and the photo gallery, are kept on the <a href={site.archiveUrl + '/'}>archive of the old website</a>.</p>
+      <p>ISABS has a new website, so some older addresses no longer work. You can find past conferences on the <a href="/conferences/">conferences page</a>, or <a href="/contacts/">contact us</a>.</p>
       <p><a class="btn" href="/">Go to the home page</a></p>
     </div>
   </section>

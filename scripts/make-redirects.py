@@ -9,6 +9,9 @@ from one list, so the two never drift apart.
 
 Run after changing MOVED or old-urls.txt:  python3 scripts/make-redirects.py
 """
+import json
+import re
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,7 +55,15 @@ MOVED = {
     "/mayo-clinic-ranked-1-in-the-nation/": "/news/mayo-clinic-ranked-1/",
 }
 
-# Files that moved into the new site.
+# Past conference pages.
+for _o in ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th", "13th"]:
+    MOVED[f"/{_o}-isabs-conference/"] = f"/conferences/{_o}/"
+    MOVED[f"/past_conferences/{_o}-isabs-conference/"] = f"/conferences/{_o}/"
+MOVED["/10th-isabs-conference-2/"] = "/conferences/10th/"
+MOVED["/12th-conference-invited-speakers/"] = "/conferences/12th/"
+
+# Files that moved into the new site (plus scripts/moved-files.json: press clippings,
+# conference books of abstracts and brochures).
 MOVED_FILES = {
     "/doc/ISABS_bylaws.pdf": "/docs/isabs-bylaws.pdf",
     "/wp-content/uploads/2026/06/ISABS-2026-BOOK.pdf": "/docs/isabs-2026-book-of-abstracts.pdf",
@@ -75,17 +86,23 @@ ARCHIVE_PREFIXES = [
 SAME.add("/news/")
 
 
+MOVED_FILES.update(json.loads((ROOT / "scripts" / "moved-files.json").read_text()))
+
+
 def old_pages():
     lines = (ROOT / "scripts" / "old-urls.txt").read_text().splitlines()
     return sorted(l.strip() for l in lines if l.strip() and not l.startswith("#"))
 
 
-def htaccess_rule(old, new, external=False):
-    pattern = "^" + old.strip("/").replace(".", r"\.").replace("-", r"\-") + ("/?$" if old.endswith("/") else "$")
-    if old == "/":
-        return None
+def htaccess_rule(old, new):
+    body = re.escape(old.strip("/")).replace("\\ ", "\\s")
+    pattern = "^" + body + ("/?$" if old.endswith("/") else "$")
     flags = "[R=301,L,NE]" if "#" in new else "[R=301,L]"
     return f"RewriteRule {pattern} {new} {flags}"
+
+
+def netlify_path(p):
+    return urllib.parse.quote(p, safe="/:#")
 
 
 def main():
@@ -97,13 +114,13 @@ def main():
     nf = []
     for old, new in sorted(to_new.items()):
         ht.append(htaccess_rule(old, new))
-        nf.append(f"{old}  {new}  301")
+        nf.append(f"{netlify_path(old)}  {new}  301")
     for old, new in sorted(MOVED_FILES.items()):
         ht.append(htaccess_rule(old, new))
-        nf.append(f"{old}  {new}  301")
+        nf.append(f"{netlify_path(old)}  {new}  301")
     for old in to_archive:
         ht.append(htaccess_rule(old, ARCHIVE + old))
-        nf.append(f"{old}  {ARCHIVE}{old}  301")
+        nf.append(f"{netlify_path(old)}  {ARCHIVE}{netlify_path(old)}  301")
     prefix_alt = "|".join(ARCHIVE_PREFIXES)
     ht.append(f"RewriteRule ^(({prefix_alt})/.*)$ {ARCHIVE}/$1 [R=301,L,NE]")
     for p in ARCHIVE_PREFIXES:

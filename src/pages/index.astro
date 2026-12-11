@@ -90,7 +90,7 @@ const recent = pastConferences.slice(0, 6);
       </div>
       <div class="grid grid-3">
         {recent.map((c) => (
-          <a class="card conf" href={c.archive}>
+          <a class="card conf" href={c.href}>
             <img src={c.logo} alt="" width="80" height="80" loading="lazy" />
             <div>
               <p class="meta">{c.ordinal} Conference · {c.year}</p>
