@@ -46,7 +46,6 @@ const older = conferences[i + 1];
         <div class="card glance">
           <img src={c.logo} alt={`${c.ordinal} ISABS Conference logo`} class="logo" width="88" height="88" />
           <dl>
-            <dt>Year</dt><dd>{c.year}</dd>
             {c.place && <><dt>Place</dt><dd>{c.place}{c.venue && <><br /><span class="meta">{c.venue}</span></>}</dd></>}
             {c.dates && <><dt>Dates</dt><dd>{c.dates}</dd></>}
           </dl>
