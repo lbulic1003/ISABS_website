@@ -25,4 +25,5 @@ export const cmjIssues = [
   { label: '2019, June, No. 3', href: 'http://www.cmj.hr/default.aspx?id=13004&issue=yes' },
   { label: '2022, June, No. 3', href: 'http://www.cmj.hr/default.aspx?id=13490&issue=yes' },
   { label: '2024, June, No. 3', href: 'https://www.cmj.hr/default.aspx?id=13733&issue=yes' },
+  { label: '2026, June, No. 3', href: 'https://www.cmj.hr/default.aspx?id=13946&issue=yes' },
 ].reverse();
