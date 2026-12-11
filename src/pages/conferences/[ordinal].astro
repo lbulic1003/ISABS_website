@@ -20,7 +20,10 @@ const file = files[`../../content/conferences/c${String(c.n).padStart(2, '0')}.m
 const { Content } = file;
 const sections = file.getHeadings().filter((h) => h.depth === 2);
 const isLatest = c.n === latest.n;
-if (isLatest) sections.push({ depth: 2, slug: 'video', text: 'Video' }, { depth: 2, slug: 'partners-and-sponsors', text: 'Partners and sponsors' });
+if (isLatest) {
+  sections.unshift({ depth: 2, slug: 'video', text: 'Video' });
+  sections.push({ depth: 2, slug: 'partners-and-sponsors', text: 'Partners and sponsors' });
+}
 
 const i = conferences.findIndex((x) => x.n === c.n);
 const newer = conferences[i - 1];
@@ -60,13 +63,16 @@ const older = conferences[i + 1];
       </aside>
 
       <div class="prose conf-body">
+        {isLatest && (
+          <div class="top-video" id="video">
+            <YouTube id={latestExtras.video} title="ISABS 2026" poster="/img/14th-banner.webp" />
+          </div>
+        )}
+
         <Content />
 
         {isLatest && (
           <>
-            <h2 id="video">Video</h2>
-            <YouTube id={latestExtras.video} title="ISABS 2026" />
-
             <h2 id="partners-and-sponsors">Partners and sponsors</h2>
             <div class="sponsors">
               {sponsors14.map((g) => (
@@ -123,6 +129,7 @@ const older = conferences[i + 1];
   .conf-body :global(li) { padding: 0.45rem 0; border-bottom: 1px solid var(--line); margin: 0; font-size: 0.98rem; }
   .conf-body :global(li strong) { color: var(--navy-deep); }
 
+  .top-video { margin-bottom: 2.5rem; scroll-margin-top: 6rem; }
   .sponsor-group { margin-top: 1.5rem; }
   .logos { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .logos a { display: flex; align-items: center; justify-content: center; width: 9.5rem; height: 4.75rem; padding: 0.6rem 0.9rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }

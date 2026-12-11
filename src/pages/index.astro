@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { partners, stats } from '../data/site';
 import { conferences, latest, latestExtras } from '../data/conferences';
 import { getNews } from '../lib/news';
+import YouTube from '../components/YouTube.astro';
 
 const recent = conferences.slice(0, 6);
 const news = getNews().slice(0, 3); // the News section appears once there is at least one post
@@ -44,9 +45,9 @@ const news = getNews().slice(0, 3); // the News section appears once there is at
         </ul>
         <a class="btn" href="/conferences/14th/">Conference overview</a>
       </div>
-      <a href="/conferences/14th/" class="feature-img" aria-label="14th Conference overview">
-        <img src="/img/14th-banner.webp" alt="ISABS and Mayo Clinic 14th Conference banner, Dubrovnik, June 15–19, 2026" width="1732" height="657" loading="lazy" />
-      </a>
+      <div class="feature-img">
+        <YouTube id={latestExtras.video} title="ISABS 2026" poster="/img/14th-banner.webp" />
+      </div>
     </div>
   </section>
 
@@ -161,7 +162,7 @@ const news = getNews().slice(0, 3); // the News section appears once there is at
 
   .feature { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: center; }
   .feature-title { font-family: var(--font-serif); font-size: 1.3rem; color: var(--navy); margin-top: -0.3rem; }
-  .feature-img img { border-radius: var(--radius); box-shadow: 0 10px 40px rgb(0 29 69 / 0.15); }
+  .feature-img { border-radius: var(--radius); box-shadow: 0 10px 40px rgb(0 29 69 / 0.15); }
   .doc-links { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.35rem; }
   .doc-links a { font-weight: 500; }
   .doc-links li::before { content: '→ '; color: var(--red); }
