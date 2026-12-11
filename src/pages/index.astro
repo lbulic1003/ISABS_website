@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro';
+import { partners, stats } from '../data/site';
+import { current, pastConferences } from '../data/conferences';
+import { getNews } from '../lib/news';
+
+const news = getNews().slice(0, 3);
+const recent = pastConferences.slice(0, 6);
+---
+<Base>
+  <section class="hero">
+    <img class="hero-img" src="/img/hero-13th-group.webp" alt="Participants of the 13th ISABS Conference" width="2000" height="527" fetchpriority="high" />
+    <div class="hero-shade"></div>
+    <div class="wrap hero-body">
+      <p class="eyebrow light">International Society for Applied Biological Sciences</p>
+      <h1>Advancing applied biology for medicine, forensics and anthropology since 1997</h1>
+      <p class="hero-lead">ISABS is a non-profit society that promotes research, development and education in molecular biology applied to clinical and molecular medicine, forensic and anthropological genetics, and biotechnology.</p>
+      <div class="hero-cta">
+        <a class="btn btn--light" href="/conferences/14th/">The 14th Conference (2026)</a>
+        <a class="btn btn--outline-light" href="/about/">About ISABS</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-band" aria-label="ISABS in numbers">
+    <div class="wrap stats">
+      {stats.map((s) => (
+        <div class="stat"><span class="num">{s.value}</span><span class="lbl">{s.label}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap feature">
+      <div>
+        <p class="eyebrow">Latest conference · {current.dates}</p>
+        <h2>14th ISABS and Mayo Clinic Conference</h2>
+        <p class="feature-title">{current.shortTitle}</p>
+        <p>Held at the {current.venue}, {current.place}, with the {current.satellite}, Nobel Prize laureate lectures and the fifth Nobel Spirit session.</p>
+        <ul class="doc-links">
+          {current.documents.slice(0, 2).map((d) => <li><a href={d.href}>{d.label} <span class="meta">(PDF, {d.size})</span></a></li>)}
+          <li><a href="/conferences/14th/speakers/">Invited speakers</a></li>
+          <li><a href="/about/awards/">2026 award recipients</a></li>
+        </ul>
+        <a class="btn" href="/conferences/14th/">Conference overview</a>
+      </div>
+      <a href="/conferences/14th/" class="feature-img" aria-label="14th Conference overview">
+        <img src="/img/14th-banner.webp" alt="ISABS and Mayo Clinic 14th Conference banner, Dubrovnik, June 15–19, 2026" width="1732" height="657" loading="lazy" />
+      </a>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Public programme</p>
+        <h2>Nobel Spirit</h2>
+        <p>Nobel Spirit is a special session of the ISABS conference for the general public. It brings Nobel Prize laureates together with students, scientists and policymakers to discuss the role of science in solving global health issues, acute regional problems such as brain drain and demographic decline, and cultural and social change.</p>
+        <a class="more" href="/nobel-spirit/">More about Nobel Spirit</a>
+      </div>
+      <img class="rounded" src="/img/nobel/12th-1.webp" alt="Nobel Spirit session in a Dubrovnik palace courtyard, 12th ISABS Conference" width="1200" height="800" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>News</h2>
+        <a class="more" href="/news/">All news</a>
+      </div>
+      <div class="grid grid-3">
+        {news.map((n) => (
+          <a class="card news-card" href={n.href}>
+            {n.dateLabel && <p class="meta">{n.dateLabel}</p>}
+            <h3>{n.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Biennial since 1997</p>
+          <h2>Past conferences</h2>
+        </div>
+        <a class="more" href="/conferences/#past">All conferences</a>
+      </div>
+      <div class="grid grid-3">
+        {recent.map((c) => (
+          <a class="card conf" href={c.archive}>
+            <img src={c.logo} alt="" width="80" height="80" loading="lazy" />
+            <div>
+              <p class="meta">{c.ordinal} Conference · {c.year}</p>
+              <h3>{c.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-up">
+      <div class="card big">
+        <p class="eyebrow">Join</p>
+        <h2>Become a member</h2>
+        <p>ISABS welcomes associate, student and collective members who are interested in research and education in applied biological sciences.</p>
+        <a class="btn" href="/membership/">Membership</a>
+      </div>
+      <div class="card big">
+        <p class="eyebrow">Official journal</p>
+        <h2>Croatian Medical Journal</h2>
+        <p>CMJ, a peer-reviewed Diamond Open Access journal, publishes thematic issues related to ISABS conferences.</p>
+        <a class="btn btn--ghost" href="/croatian-medical-journal/">About CMJ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight partners-band" aria-label="Partners">
+    <div class="wrap">
+      <p class="eyebrow center">In partnership with</p>
+      <ul class="partners">
+        {partners.map((p) => (
+          <li><a href={p.href} rel="noopener"><img src={p.logo} alt={p.name} loading="lazy" /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; min-height: clamp(30rem, 72vh, 40rem); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--navy-deep); }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 29 69 / 0.92) 0%, rgb(0 29 69 / 0.75) 45%, rgb(0 29 69 / 0.25) 100%); }
+  @media (max-width: 48rem) { .hero-shade { background: rgb(0 29 69 / 0.84); } }
+  .hero-body { position: relative; padding-block: 4rem 3.5rem; }
+  .hero h1 { color: #fff; max-width: 40rem; font-size: clamp(2rem, 4.4vw, 3.2rem); }
+  .hero-lead { max-width: 38rem; font-size: 1.15rem; color: #dbe3f0; }
+  .eyebrow.light { color: #ff8a98; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .btn--outline-light { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.6); }
+  .btn--outline-light:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
+
+  .stats-band { border-bottom: 1px solid var(--line); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 1.75rem 1rem; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .num { display: block; font-family: var(--font-serif); font-size: 2.2rem; font-weight: 600; color: var(--navy); line-height: 1.1; }
+  .lbl { font-size: 0.9rem; color: var(--muted); }
+  @media (max-width: 40rem) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  }
+
+  .feature { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: center; }
+  .feature-title { font-family: var(--font-serif); font-size: 1.3rem; color: var(--navy); margin-top: -0.3rem; }
+  .feature-img img { border-radius: var(--radius); box-shadow: 0 10px 40px rgb(0 29 69 / 0.15); }
+  .doc-links { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.35rem; }
+  .doc-links a { font-weight: 500; }
+  .doc-links li::before { content: '→ '; color: var(--red); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .rounded { border-radius: var(--radius); }
+  @media (max-width: 52rem) { .feature, .split { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .news-card h3 { font-size: 1.1rem; margin: 0; }
+  .news-card .meta { margin-bottom: 0.5rem; }
+
+  .conf { display: flex; gap: 1rem; align-items: flex-start; }
+  .conf img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; border-radius: 4px; }
+  .conf h3 { font-size: 1rem; margin: 0.2rem 0 0; line-height: 1.35; }
+
+  .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 48rem) { .two-up { grid-template-columns: 1fr; } }
+  .card.big { padding: 2rem; }
+
+  .partners-band { border-top: 1px solid var(--line); }
+  .center { text-align: center; }
+  .partners { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.5rem 3.5rem; }
+  .partners img { height: 48px; width: auto; max-width: 200px; object-fit: contain; filter: grayscale(1); opacity: 0.8; transition: filter 0.2s, opacity 0.2s; }
+  .partners a:hover img { filter: none; opacity: 1; }
+</style>

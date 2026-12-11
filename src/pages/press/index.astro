@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import YouTube from '../../components/YouTube.astro';
+import { pressByYear } from '../../data/press';
+import { pressVideos } from '../../data/media';
+
+const featured = pressVideos.slice(0, 2);
+const moreVideos = pressVideos.slice(2);
+---
+<Base title="ISABS in the media" description="Newspaper articles, interviews and TV coverage of ISABS and its conferences since 2001.">
+  <PageHeader
+    eyebrow="News & Media"
+    title="ISABS in the media"
+    lead="Articles, interviews and TV coverage of ISABS and its conferences. Most articles are in Croatian; the files are kept on the archive of the old website."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Videos</h2>
+      <div class="grid grid-2">
+        {featured.map((v) => <div><YouTube id={v.id} title={v.title} /></div>)}
+      </div>
+      <details class="disclosure more-videos">
+        <summary>More videos <span class="count">{moreVideos.length}</span></summary>
+        <div class="disclosure-body grid grid-3">
+          {moreVideos.map((v) => <div><YouTube id={v.id} title={v.title} /></div>)}
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <h2>Articles</h2>
+      {pressByYear.map((y, i) => (
+        <details class="disclosure" open={i < 2}>
+          <summary>{y.year} <span class="count">{y.items.length}</span></summary>
+          <div class="disclosure-body">
+            <ul class="articles">
+              {y.items.map((a) => <li>{a.url ? <a href={a.url} rel="noopener">{a.title}</a> : a.title}</li>)}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .more-videos { margin-top: 2rem; }
+  .count { margin-left: auto; margin-right: 0.75rem; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.6rem; }
+  .articles { columns: 2 22rem; column-gap: 3rem; padding-left: 1.1em; margin: 0; }
+  .articles li { break-inside: avoid; margin-bottom: 0.45rem; }
+</style>

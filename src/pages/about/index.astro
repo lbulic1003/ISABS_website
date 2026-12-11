@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { registration } from '../../data/site';
+---
+<Base title="About ISABS" description="The International Society for Applied Biological Sciences: mission, vision, history and principal activities.">
+  <PageHeader
+    eyebrow="About"
+    title="International Society for Applied Biological Sciences"
+    lead="A non-profit organization founded to promote, enhance and extend research, development and education in molecular biology as applied to clinical and molecular medicine, focusing on, but not limited to, molecular genetics, genomics, proteomics, forensic and anthropological genetics, and biotechnology."
+  />
+
+  <section class="section">
+    <div class="wrap layout">
+      <div class="prose">
+        <h2>Mission</h2>
+        <p>The mission of the International Society for Applied Biological Sciences is to contribute to the advancement of the biological sciences and applications of related techniques and technologies by promoting, improving and extending all aspects of research, technological developments and education activities in the fields of applied biological sciences and related areas, and by exchanging cutting-edge scientific content between scientists.</p>
+
+        <h2>Vision</h2>
+        <p>Intensify fundamental, applied and progressive research. Provide a new professional, bioethical and humane approach to applied biological sciences by valuing new perspectives and opportunities, and supporting the analysis of ideas, practices, research and technologies. Create collaborative scientific connections in order to bridge the gap between the challenges and opportunities associated with emerging technologies and applications, as well as between the diverse needs of researchers. Participate in the advancement of educational system activities and increase public awareness of the applied biological sciences and technologies, and of their benefits and overall impact on society.</p>
+
+        <h2>Principal activities</h2>
+        <ul>
+          <li>Advancing education in applied molecular biology.</li>
+          <li>Fostering collaboration with scientific, academic and professional associations worldwide to facilitate communication and the exchange of ideas.</li>
+          <li>Organizing conferences, seminars, workshops, symposia and lectures locally, nationally and internationally.</li>
+          <li>Funding short-term and long-term exchanges and visits for the education and training of outstanding young and senior scientists at prominent institutions worldwide.</li>
+          <li>Publishing scientific, educational and position papers, books and manuals for the timely dissemination of relevant information on scientific, technical and public policy issues in pursuit of the goals and activities of the Society.</li>
+        </ul>
+
+        <h2>History</h2>
+        <p>Although the first official assembly of ISABS was held in 2004, the society started its activities in 1997 by organizing an international meeting in forensic and clinical genetics: the First European–American Intensive Course in PCR Based Clinical and Forensic Testing. The meeting was founded to promote science and collaboration between the United States and the Republic of Croatia. It has been organized biennially ever since, leaving a significant impact on the surrounding region and beyond.</p>
+        <p>ISABS was founded in Washington, D.C., in 1996 by Dragan Primorac and Moses Schanfield; Stanimir Vuk-Pavlović joined them soon after.</p>
+        <p>From 2003, meetings were organized in collaboration with Mayo Clinic (Rochester, Minnesota, USA) and the University of Zagreb through the approved program Mayo Clinic College of Medicine – University of Zagreb International Program in Advanced Medical Education.</p>
+        <p>At the 2005 conference in Dubrovnik, molecular anthropology was introduced alongside the forensic genetics and molecular and cellular medicine programs, through a few topics in an inaugural session. The idea was so well received that the structure of the conference was changed for Split 2007, with a separate session dedicated to this field. Because forensic genetics and molecular anthropology rely on almost the same laboratory procedures, this ensured very close interaction between the two sessions. The 2011 conference in Bol, on the island of Brač, combined topics in forensic genetics, molecular anthropology and molecular medicine, with workshops on prenatal diagnostics, protein glycosylation in diagnostics and therapy, legislation pertinent to DNA databases, and DNA autopsy in unexplained deaths.</p>
+        <p>To make ISABS recognizable as the organizer of these meetings, the ISABS name first appeared in the conference title in 2007.</p>
+        <p>Alongside its scientific meetings, the Society has become a rich source of prominent young scientists who continue to contribute to the promotion and advancement of the applied biomedical sciences in Croatia and abroad.</p>
+      </div>
+
+      <aside class="side">
+        <img src="/img/isabs-emblem.webp" alt="ISABS emblem" width="250" height="300" class="emblem" />
+        <div class="card">
+          <h3>Registration details</h3>
+          <dl class="facts small">
+            <dt>National ID (OIB)</dt><dd>{registration.oib}</dd>
+            <dt>ID number (MB)</dt><dd>{registration.mb}</dd>
+            <dt>Registration no.</dt><dd>{registration.registrationNumber}</dd>
+            <dt>Registered</dt><dd>{registration.registrationDate}</dd>
+          </dl>
+        </div>
+        <div class="card">
+          <h3>More about ISABS</h3>
+          <ul class="clean-list">
+            <li><a href="/committee/">ISABS Committee</a></li>
+            <li><a href="/about/awards/">Awards</a></li>
+            <li><a href="/membership/">Membership</a></li>
+            <li><a href="/docs/isabs-bylaws.pdf">Bylaws (PDF)</a></li>
+            <li><a href="/support/">Donation and sponsorship</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 4rem; align-items: start; }
+  .layout .prose > h2:first-child { margin-top: 0; }
+  .side { display: grid; gap: 1.5rem; position: sticky; top: 6.5rem; }
+  .emblem { width: 140px; }
+  .facts.small { font-size: 0.92rem; grid-template-columns: 1fr; gap: 0; }
+  .facts.small dt { margin-top: 0.5rem; font-size: 0.82rem; }
+  @media (max-width: 56rem) { .layout { grid-template-columns: 1fr; gap: 2.5rem; } .side { position: static; } }
+</style>

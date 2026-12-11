@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { bank, contact } from '../../data/site';
+---
+<Base title="Support ISABS" description="Support the International Society for Applied Biological Sciences through a donation or sponsorship.">
+  <PageHeader
+    eyebrow="About"
+    title="Support ISABS"
+    lead="Since 1997, ISABS has worked to promote, improve and extend research, new developments and education in the applied biological sciences, especially in clinical and molecular medicine, molecular biology, forensic sciences and biotechnology."
+    crumbs={[{ label: 'About', href: '/about/' }]}
+  />
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="card big">
+        <h2>Donation</h2>
+        <p>You can help keep ISABS at the cutting edge by making a tax-deductible donation. Thank you for your support!</p>
+        <dl class="facts">
+          <dt>Beneficiary</dt><dd>{bank.beneficiary}</dd>
+          <dt>Bank</dt><dd>{bank.bank}</dd>
+          <dt>IBAN</dt><dd>{bank.iban}</dd>
+          <dt>SWIFT</dt><dd>{bank.swift}</dd>
+          <dt>Reference</dt><dd>ISABS donation</dd>
+        </dl>
+      </div>
+      <div class="card big">
+        <h2>Sponsorship of the Society</h2>
+        <p>We are happy to offer sponsorship of ISABS to all companies that support the aims and activities of the Society.</p>
+        <p>For sponsorship of a conference, see the <a href="/docs/isabs-2026-sponsorship-guidelines.pdf">sponsorship guidelines of the 14th Conference (PDF)</a>.</p>
+        <p>To discuss sponsorship, contact us at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .card.big { padding: 2rem; }
+  .facts { margin-top: 1.25rem; font-size: 0.95rem; }
+</style>

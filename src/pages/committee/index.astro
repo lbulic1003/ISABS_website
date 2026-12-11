@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { committee, technicalOrganizer, type Group } from '../../data/committee';
+
+const byTitle = (t: string) => committee.find((g) => g.title === t)!;
+const leadership = byTitle('Leadership');
+const founders = byTitle('ISABS Conferences Founding Members');
+const directors = committee.filter((g) => g.title.startsWith('Director of'));
+const cmj = byTitle('Croatian Medical Journal');
+const scientific = ['Molecular and Cellular Medicine Committee', 'Anthropology and Global Health Committee', 'Forensic Genetics and Legal Frameworks Committee'].map(byTitle);
+const organizing = ['2026 ISABS Organizing Committee', 'Osijek', 'Split', 'Rijeka'].map(byTitle);
+const used = new Set([leadership, founders, ...directors, cmj, ...scientific, ...organizing]);
+const other = committee.filter((g) => !used.has(g));
+
+const sorted = (g: Group) => {
+  const rank = (r?: string) => (r === 'Chair' ? 0 : r === 'Vice Chair' || r === 'Co-chair' ? 1 : 2);
+  return [...g.members].sort((a, b) => rank(a.role) - rank(b.role));
+};
+const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<Base title="ISABS Committee" description="ISABS leadership, founding members, scientific committees and the 2026 organizing committee.">
+  <PageHeader eyebrow="About" title="ISABS Committee" crumbs={[{ label: 'About', href: '/about/' }]} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-3 lead-cards">
+        {leadership.members.map((m) => (
+          <div class="card person-card">
+            <p class="eyebrow">{m.role}</p>
+            <h2>{m.name}</h2>
+            <p class="meta">{m.affiliation}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="h">ISABS Conferences founding members</h2>
+      <ul class="people">
+        {founders.members.map((m) => <li><strong>{m.name}{m.deceased && ' (†)'}</strong><span>{m.affiliation}</span></li>)}
+      </ul>
+
+      {directors.map((g) => (
+        <>
+          <h3 class="h3">{g.title}</h3>
+          <ul class="people">{g.members.map((m) => <li><strong>{m.name}</strong><span>{m.affiliation}</span></li>)}</ul>
+        </>
+      ))}
+
+      <h3 class="h3">Croatian Medical Journal</h3>
+      <ul class="people">{cmj.members.map((m) => <li><strong>{m.name}</strong><span>{m.affiliation}</span></li>)}</ul>
+
+      <h2 class="h">Scientific committees</h2>
+      {scientific.map((g) => (
+        <details class="disclosure" id={slug(g.title)}>
+          <summary>{g.title} <span class="count">{g.members.length}</span></summary>
+          <div class="disclosure-body">
+            <ul class="people">
+              {sorted(g).map((m) => <li><strong>{m.name}{m.deceased && ' (†)'}{m.role && <em>, {m.role}</em>}</strong><span>{m.affiliation}</span></li>)}
+            </ul>
+          </div>
+        </details>
+      ))}
+
+      <h2 class="h">Committees</h2>
+      {other.map((g) => (
+        <details class="disclosure" id={slug(g.title)}>
+          <summary>{g.title} <span class="count">{g.members.length}</span></summary>
+          <div class="disclosure-body">
+            <ul class="people">
+              {sorted(g).map((m) => <li><strong>{m.name}{m.deceased && ' (†)'}{m.role && <em>, {m.role}</em>}</strong><span>{m.affiliation}</span></li>)}
+            </ul>
+          </div>
+        </details>
+      ))}
+
+      <h2 class="h">2026 ISABS Organizing Committee</h2>
+      {organizing.map((g, i) => (
+        <details class="disclosure" id={slug(g.title)} open={i === 0}>
+          <summary>{i === 0 ? 'Organizing Committee' : g.title} <span class="count">{g.members.length}</span></summary>
+          <div class="disclosure-body">
+            <ul class="people">
+              {sorted(g).map((m) => <li><strong>{m.name}{m.role && <em>, {m.role}</em>}</strong><span>{m.affiliation}</span></li>)}
+            </ul>
+          </div>
+        </details>
+      ))}
+
+      <div class="card tech">
+        <h3>Conference technical organizer</h3>
+        <p>
+          <strong>{technicalOrganizer.name}</strong><br />
+          {technicalOrganizer.address}<br />
+          Phone: {technicalOrganizer.phone}<br />
+          E-mail: <a href={`mailto:${technicalOrganizer.email}`}>{technicalOrganizer.email}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lead-cards { margin-bottom: 3rem; }
+  .person-card h2 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+  .person-card .eyebrow { margin-bottom: 0.4rem; }
+  .h { margin-top: 3rem; }
+  .h3 { margin-top: 2rem; font-size: 1.1rem; }
+  .people { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.25rem 2rem; }
+  .people li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+  .people strong { font-weight: 600; color: var(--navy-deep); }
+  .people em { font-style: normal; color: var(--red); font-weight: 600; }
+  .people span { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+  .count { margin-left: auto; margin-right: 0.75rem; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; color: var(--muted); background: var(--bg-soft); border-radius: 999px; padding: 0.1rem 0.6rem; }
+  .tech { margin-top: 3rem; max-width: 30rem; }
+</style>

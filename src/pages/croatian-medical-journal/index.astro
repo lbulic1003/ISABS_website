@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { cmjIssues } from '../../data/media';
+---
+<Base title="Croatian Medical Journal" description="The Croatian Medical Journal (CMJ) is the official journal of ISABS and publishes thematic issues related to ISABS conferences.">
+  <PageHeader
+    eyebrow="Official journal"
+    title="Croatian Medical Journal"
+    lead="The Croatian Medical Journal (CMJ) is the official journal of the International Society for Applied Biological Sciences. Selected manuscripts are published in thematic issues related to ISABS conferences."
+  />
+
+  <section class="section">
+    <div class="wrap two">
+      <div class="prose">
+        <h2>Thematic issues</h2>
+        <p>CMJ is an international, peer-reviewed Diamond Open Access journal listed in all major scientific indexes. Its impact factor for 2024 is 2.3. The journal’s impact factor trend shows an increase in years related to the ISABS conference thematic issues, with 2.6 being the highest impact factor of the past ten years.</p>
+        <p>Every manuscript submitted for an ISABS thematic issue is peer reviewed. There are <strong>no author processing fees</strong>.</p>
+        <p>Each manuscript is checked for text similarity and manually verified by the editor. CMJ uses CrossRef Similarity Check with the iThenticate algorithm and deals with manuscripts suspected of plagiarism following the COPE flowcharts and ICMJE guidelines.</p>
+        <p>Before submitting a manuscript through CMJ’s submission system, please contact the editor-in-chief and mention the ISABS Conference. Guidelines for authors are available at <a href="https://www.cmj.hr/" rel="noopener">www.cmj.hr</a>.</p>
+        <p class="meta">The submission deadline for the thematic issue of the 14th Conference was March 15, 2026.</p>
+      </div>
+      <aside class="card">
+        <img src="/img/sponsors/cmj-logo.webp" alt="Croatian Medical Journal" class="logo" />
+        <h3>All ISABS thematic issues</h3>
+        <ul class="clean-list">
+          {cmjIssues.map((i) => <li><a href={i.href} rel="noopener">{i.label}</a></li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 4rem; align-items: start; }
+  .two .prose h2 { margin-top: 0; }
+  .logo { width: 120px; margin-bottom: 1.25rem; }
+  @media (max-width: 52rem) { .two { grid-template-columns: 1fr; } }
+</style>

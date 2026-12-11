@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { bank, contact, registration } from '../../data/site';
+
+const levels = [
+  { type: 'Associate Member', dues: '80 €', who: 'Any citizen of the Republic of Croatia or any foreign individual who, upon accepting the bylaws and other general documents of the Society and paying the annual dues, is entitled to all membership rights and benefits except holding elected positions and voting.' },
+  { type: 'Regular Member', dues: '70 €', who: 'Any person who has been an associate member of the Society for at least 2 years and has two recommendations from regular members of the Society. Regular membership can also be obtained upon election by the President of the Society. Regular members may be elected to office, serve on committees and vote on Society matters.' },
+  { type: 'Student Member', dues: '40 €', who: 'All postdoctoral fellows, residents, postgraduate and undergraduate students participating in any degree-granting program or professional training and education in the field of applied biological sciences at institutions in Croatia and abroad. Student members who accept the bylaws and other general documents of the Society and pay the annual dues are entitled to all membership rights and benefits except holding elected positions and voting. No individual may become and remain a student member for longer than 5 years without documentation of student, resident or postdoctoral fellow status.' },
+  { type: 'Collective Member', dues: '2,000 €', who: 'Any organization or legal entity involved in research, education or other activities in the field of applied biological sciences.' },
+  { type: 'Retired Member', dues: 'No charge', who: 'All persons who have been regular members of ISABS for at least five years and have retired from their position or practice. Retired members are entitled to all membership rights and benefits (except holding elected positions and voting) but are not required to pay the membership fee.' },
+  { type: 'Honorary Member', dues: 'No charge', who: 'Prominent members who have made a significant contribution to the promotion and success of the Society through their work. Honorary membership is appointed by joint decision of the regular members of the Society. Honorary members are entitled to all membership rights and benefits but are not required to pay the membership fee.' },
+];
+---
+<Base title="Membership" description="Join the International Society for Applied Biological Sciences: membership categories, dues and how to apply.">
+  <PageHeader
+    eyebrow="About"
+    title="Membership"
+    lead="Amazing techniques and technologies evolve daily in the applied biological sciences. ISABS gathers its members so that, together, they can bridge the gap between the challenges and opportunities of emerging technologies and the diverse needs of researchers."
+    crumbs={[{ label: 'About', href: '/about/' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-2 intro">
+        <div class="prose">
+          <h2>Who can join</h2>
+          <p>Any person residing in Croatia or abroad who is interested in research and education in the applied biological sciences, or in other issues pertaining to the activities of the Society, and who is willing to respect the goals and bylaws of the Society, is eligible for membership. We are honored to offer you and your organization individual or collective membership in ISABS.</p>
+          <p><strong>Entry-level categories</strong> are Associate Member, Student Member and Collective Member. Advancement to Regular, Retired and Honorary Member is accomplished by meeting additional criteria.</p>
+        </div>
+        <div class="card">
+          <h2 class="h-small">Member benefits</h2>
+          <ul class="benefits">
+            <li>Participation in the educational and scientific activities of the Society on privileged terms, according to the bylaws and type of membership</li>
+            <li>Reduced registration fees for meetings organized by the Society</li>
+            <li>Lower prices for scientific, educational and informative papers, books and manuals issued by the Society</li>
+            <li>Scholarships granted by the Society</li>
+            <li>Accurate and timely information about the work of the Society’s governing bodies</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="h">Membership levels and annual dues</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Type</th><th scope="col">Dues</th><th scope="col">Available to</th></tr></thead>
+          <tbody>
+            {levels.map((l) => <tr><th scope="row">{l.type}</th><td class="dues">{l.dues}</td><td>{l.who}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="apply">
+    <div class="wrap grid grid-2">
+      <div class="prose">
+        <h2>How to apply</h2>
+        <p>Send your application by e-mail to <a href={`mailto:${contact.email}?subject=ISABS%20membership%20application`}>{contact.email}</a>, stating your full name and title, your organization and its address, and the membership type you are applying for. Students should attach a certificate of student status.</p>
+        <p>Upon receipt of your application, ISABS will send you an e-mail verifying the membership type you applied for and confirming your applicant status. The ISABS Membership Committee will review your application and notify you of the outcome within 5 days. You become an ISABS member upon official Committee approval and payment of the membership fee.</p>
+        <p><strong>ISABS memberships are non-refundable and non-transferable.</strong></p>
+        <p><a href="/docs/isabs-bylaws.pdf">Read the ISABS bylaws (PDF)</a></p>
+      </div>
+      <div class="card">
+        <h2 class="h-small">Payment by bank transfer</h2>
+        <dl class="facts">
+          <dt>Beneficiary</dt><dd>{bank.beneficiary}</dd>
+          <dt>Bank</dt><dd>{bank.bank}</dd>
+          <dt>Country</dt><dd>{bank.country}</dd>
+          <dt>IBAN</dt><dd>{bank.iban}</dd>
+          <dt>SWIFT</dt><dd>{bank.swift}</dd>
+          <dt>Description</dt><dd>ISABS membership for (name of the applicant)</dd>
+        </dl>
+        <p class="note">Please include the applicant’s full name (matching the application) and the invoice reference number; transfers without a name cannot be allocated. Bank transfers should be free of charge for the beneficiary. Your membership is valid once ISABS receives a copy confirming full payment: e-mail it to <a href={`mailto:${contact.email}`}>{contact.email}</a> or fax it to {contact.phone}.</p>
+        <p class="note">OIB {registration.oib} · MB {registration.mb} · Reg. no. {registration.registrationNumber}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { align-items: start; }
+  .h { margin-top: 3rem; }
+  .h-small { font-size: 1.25rem; }
+  .benefits { margin: 0; padding-left: 1.2em; }
+  .benefits li { margin-bottom: 0.5rem; }
+  .dues { white-space: nowrap; font-weight: 600; color: var(--navy); }
+  tbody th { background: transparent; white-space: nowrap; }
+  .note { font-size: 0.9rem; color: var(--muted); margin-top: 1rem; }
+  .facts { font-size: 0.95rem; }
+  @media (max-width: 40rem) { tbody th { white-space: normal; } }
+</style>

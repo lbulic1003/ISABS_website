@@ -1,0 +1,62 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PageHeader from '../../../../components/PageHeader.astro';
+import { satelliteEvents } from '../../../../data/media';
+---
+<Base title="2026 satellite events" description="Satellite events held alongside the 14th ISABS and Mayo Clinic Conference in Dubrovnik, June 2026.">
+  <PageHeader
+    eyebrow="14th Conference · 2026"
+    title="Satellite events"
+    lead="Conferences and meetings held alongside the 14th ISABS and Mayo Clinic Conference in Dubrovnik."
+    crumbs={[{ label: 'Conferences', href: '/conferences/' }, { label: '14th Conference', href: '/conferences/14th/' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="events">
+        {satelliteEvents.map((e) => (
+          <article class="event card" id={e.id}>
+            <a href={e.poster} class="poster" aria-label={`Poster: ${e.title} (full size)`}>
+              <img src={e.poster} alt={`Poster: ${e.title}, ${e.where}, ${e.when}`} loading="lazy" style={`aspect-ratio: ${e.posterRatio}`} />
+            </a>
+            <div class="body">
+              <p class="eyebrow">{e.when}</p>
+              <h2>{e.title}</h2>
+              {e.organizer && <p class="meta">{e.organizer}</p>}
+              <p class="where">{e.where}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <article class="tt" id="technology-transfer">
+        <div class="prose">
+          <p class="eyebrow">June 14, 2026 · project partners only</p>
+          <h2>Technology Transfer in Precision Medicine and Sports Injury Prevention</h2>
+          <p class="meta">Project conference: Biochemical and Genetic Pathways to Anterior Cruciate Ligament Injuries – a New Framework for Injury Prevention</p>
+          <p>A multidisciplinary research project aims to advance the understanding and prevention of anterior cruciate ligament (ACL) injuries by integrating clinical data with molecular and genomic technologies. Led by St. Catherine Specialty Hospital in collaboration with partners including the International Center for Applied Biological Research (ICABS), Genos and the University of Zagreb Faculty of Kinesiology, it aims to develop a clinical-molecular algorithm that predicts individual susceptibility to ACL injury.</p>
+          <p>ACL injuries are among the most frequent and challenging conditions in sports medicine, often resulting in long recovery and a considerable risk of reinjury. Current clinical approaches remain largely reactive, and a key limitation has been the insufficient understanding of the interplay between genetic predisposition, biochemical processes and biomechanical factors.</p>
+          <p>The project combines detailed clinical, functional and biomechanical assessments with biochemical biomarker analysis of blood and urine (focusing on collagen metabolism and tissue remodeling), glycomics and whole genome sequencing. Glycan analysis, which captures both genetic and environmental influences, allows a more comprehensive understanding of how intrinsic and extrinsic factors interact in the development of ACL injuries.</p>
+          <p>The goal is to develop and validate a predictive clinical-molecular algorithm for real-world use, enabling early identification of people at increased risk, targeted prevention, personalized training adaptations and better long-term outcomes for professional and recreational athletes.</p>
+          <p><a href="/docs/isabs-2026-technology-transfer-program.pdf">Project conference program (PDF)</a></p>
+          <p class="meta">The project is funded through the “Targeted Scientific Research” call issued by the Ministry of Science, Education and Youth of the Republic of Croatia under the National Recovery and Resilience Plan (NRRP).</p>
+        </div>
+        <a href="/img/satellite/tech-transfer.webp" class="tt-img"><img src="/img/satellite/tech-transfer.webp" alt="Poster: Biochemical and Genetic Pathways to Anterior Cruciate Ligament Injuries" loading="lazy" width="1400" height="2785" /></a>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .events { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+  .event { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .poster { display: block; background: var(--bg-soft); }
+  .poster img { width: 100%; object-fit: cover; max-height: 26rem; object-position: top; }
+  .body { padding: 1.25rem 1.5rem 1.5rem; }
+  .body h2 { font-size: 1.2rem; margin-bottom: 0.3rem; }
+  .body .eyebrow { margin-bottom: 0.4rem; }
+  .where { margin: 0.4rem 0 0; font-size: 0.95rem; }
+  .tt { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 3rem; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--line); align-items: start; }
+  .tt-img img { border-radius: var(--radius); border: 1px solid var(--line); }
+  @media (max-width: 52rem) { .tt { grid-template-columns: 1fr; } .tt-img { max-width: 16rem; } }
+</style>

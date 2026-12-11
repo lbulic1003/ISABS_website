@@ -1,0 +1,108 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { awardYears } from '../../../data/awards';
+---
+<Base title="Awards" description="ISABS awards: the Moses Schanfield Young Investigator Award, the Future Scientist Award, the Brave Heart Award and Honorary Membership, with all recipients.">
+  <PageHeader
+    eyebrow="About"
+    title="Awards"
+    lead="ISABS recognizes young researchers, high school students and outstanding contributors to science at every conference."
+    crumbs={[{ label: 'About', href: '/about/' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <nav class="jump" aria-label="On this page">
+        <a href="#msyia">Young Investigator Award</a>
+        <a href="#future-scientist-award">Future Scientist Award</a>
+        <a href="#brave-heart-award">Brave Heart Award</a>
+        <a href="#honorary-membership">Honorary Membership</a>
+        <a href="#recipients">Recipients</a>
+      </nav>
+
+      <div class="award" id="msyia">
+        <div class="prose">
+          <h2>Moses Schanfield Young Investigator Award (MSYIA)</h2>
+          <p>Moses Samuel Schanfield (September 7, 1944 – January 7, 2021) was a pioneer of DNA technology in applied biology and the co-founder and co-director of the ISABS conferences. Together with Professor Dragan Primorac, he was the founder and driving force of the ISABS conference series, soon joined by Professor Stanimir Vuk-Pavlović. Striving for the success of the conference and continuing the series into the future is the most fitting tribute to his contribution to science, its dissemination, and a faithful friendship that is sorely missed.</p>
+          <p>The 2022 conference was the first without Professor Schanfield. On the first anniversary of his passing, his colleagues, friends and daughter shared their memories of a beloved friend, colleague and father; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9284012/" rel="noopener">read more in the Croatian Medical Journal</a>. In his recognition, the Young Investigator Award carries his name.</p>
+          <p>Knowing the importance of including young researchers as active participants, ISABS encourages Ph.D. and graduate students working toward a degree in fields related to the conference program themes, as well as postdoctoral researchers, to join the conference and apply for the MSYIA. At each ISABS conference the award is presented for outstanding research by investigators under thirty-five years of age. The Scientific Advisory Committee of the conference selects finalists from nominees who submit abstracts. Besides a prize of 500 EUR, each award recipient is given the opportunity for a podium presentation.</p>
+          <p>Authors who wish to be considered complete the appropriate box during online abstract submission. Recipients are notified by e-mail and listed on this page.</p>
+        </div>
+      </div>
+
+      <div class="award" id="future-scientist-award">
+        <div class="prose">
+          <h2>ISABS Future Scientist Award (FSA)</h2>
+          <p class="sub">A joint project of the International Society for Applied Biological Sciences (ISABS), the Ministry of Science and Education of the Republic of Croatia and the Croatian Education and Teacher Training Agency.</p>
+          <p>The Scientific Committee of ISABS, in collaboration with the Croatian Education and Teacher Training Agency and the Croatian Ministry of Science and Education, awards the best Croatian high school students’ essays with the ISABS Future Scientist Award. The essays must be in the fields of human biology, genetics and chemistry, or infectious diseases (such as COVID-19). ISABS also rewards the teachers who mentor the winning students.</p>
+          <h3>The purpose of the award</h3>
+          <ol>
+            <li>To encourage young people to engage in science from an early age.</li>
+            <li>To enable the awarded students and teachers to meet the world’s leading scientists, including Nobel Prize laureates.</li>
+            <li>To promote knowledge as the basis of Croatia’s future.</li>
+          </ol>
+          <h3>How it works</h3>
+          <p>Applications contain the names and contact details of the student and mentor, the school, a description of the student’s previous achievements, a biography of the mentor (up to 500 words) and the student’s essay in Croatian and English (up to 2,000 words). For the 2026 award, topics related to the application of artificial intelligence were strongly encouraged.</p>
+          <p>ISABS awards up to six high school students and their mentors. Awarded students receive the ISABS Future Scientist Award, a certificate, a cash prize of 140 EUR and free registration for the scientific program of the conference, including the lectures by Nobel laureates, the opening ceremony and the conference banquet, together with the conference materials. Their mentors are granted free conference participation and a certificate. Winners present their work at the conference as a poster.</p>
+          <p class="meta">Applications for the 2026 award are closed.</p>
+        </div>
+      </div>
+
+      <div class="award" id="brave-heart-award">
+        <div class="prose">
+          <h2>ISABS Brave Heart Award (BHA)</h2>
+          <p>The ISABS Brave Heart Award is presented to individuals who demonstrate exceptional courage, resilience and strength of character. It recognizes those who have faced significant challenges head-on, proving that adversity can be met with unwavering determination. By honoring their journey, we celebrate the spirit of perseverance that inspires our entire community to stand strong in the face of obstacles.</p>
+        </div>
+      </div>
+
+      <div class="award" id="honorary-membership">
+        <img src="/img/henry-lee.webp" alt="Dr. Henry C. Lee" class="portrait" width="220" height="275" loading="lazy" />
+        <div class="prose">
+          <h2>Honorary Membership Award</h2>
+          <p><strong>Dr. Henry C. Lee</strong>, in recognition of his outstanding work in the profession of the forensic sciences and continuous support to ISABS.</p>
+          <p>Lee was the director of the Forensic Research and Training Center at the Henry C. Lee Institute of Forensic Science and Distinguished Chair Professor in Forensic Science at the University of New Haven. He was Chief Emeritus of the Connecticut State Police from 2000 to 2010, Commissioner of Public Safety for the State of Connecticut from 1998 to 2000, and the state’s Chief Criminalist and Director of the State Police Forensic Laboratory from 1978 to 2000.</p>
+          <p>He lectured widely, wrote hundreds of articles in professional journals, and authored or co-authored more than 40 books on forensic science, crime scene investigation and crime scene reconstruction. He advised many law enforcement agencies and hosted the truTV (formerly Court TV) show <em>Trace Evidence: The Case Files of Dr. Henry Lee</em>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="recipients">
+    <div class="wrap">
+      <h2>Recipients</h2>
+      {awardYears.map((y, i) => (
+        <details class="disclosure" open={i === 0}>
+          <summary>{y.year}</summary>
+          <div class="disclosure-body grid grid-2">
+            {y.lists.map((l) => (
+              <div>
+                <h3 class="list-title">{l.title}</h3>
+                <ul class="recipients">
+                  {l.recipients.map((r) => <li><strong>{r.names}</strong><span>{r.detail}</span></li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3rem; }
+  .jump a { font-size: 0.9rem; padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
+  .jump a:hover { border-color: var(--navy); }
+  .award { display: grid; grid-template-columns: 1fr; gap: 2rem; padding-block: 2.5rem; border-top: 1px solid var(--line); }
+  .award:has(img) { grid-template-columns: 9rem minmax(0, 1fr); }
+  .award h2 { margin-top: 0; }
+  .portrait { width: 9rem; border-radius: var(--radius); }
+  .sub { color: var(--muted); font-style: italic; }
+  @media (max-width: 40rem) { .award:has(img) { grid-template-columns: 1fr; } }
+  .list-title { font-family: var(--font-sans); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem; }
+  .recipients { list-style: none; padding: 0; margin: 0; }
+  .recipients li { display: flex; flex-direction: column; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+  .recipients span { font-size: 0.9rem; color: var(--muted); }
+  details.disclosure { background: transparent; }
+</style>

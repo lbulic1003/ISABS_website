@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import YouTube from '../../components/YouTube.astro';
+import { nobelSpiritVideos } from '../../data/media';
+
+const photos = [1, 2, 3, 4, 5].map((i) => `/img/nobel/12th-${i}.webp`);
+---
+<Base title="Nobel Spirit" description="Nobel Spirit is a public session of the ISABS conference where Nobel Prize laureates discuss the role of science in solving global health issues and regional challenges." image="/img/nobel/12th-1.webp">
+  <PageHeader
+    eyebrow="Public programme"
+    title="Nobel Spirit"
+    lead="A special session of the ISABS conference for the general public. Its aim is to stimulate public discussion on the role of science in solving global health issues and acute regional problems such as brain drain and demographic decline, as well as cultural and social change."
+  />
+
+  <section class="section">
+    <div class="wrap two">
+      <div class="prose">
+        <h2>Science in public</h2>
+        <p>Nobel Spirit took place for the first time at the 10th, jubilee ISABS Conference in 2017. The fifth Nobel Spirit was held as part of the 14th ISABS Conference in Dubrovnik in June 2026, with Nobel laureates discussing advances in the application of artificial intelligence in precision medicine.</p>
+        <h3>12th Conference, June 24, 2022</h3>
+        <p>The televised Nobel Spirit session (Croatian Radiotelevision) of the 12th ISABS Conference featured Nobel laureates:</p>
+        <ul>
+          <li><strong>Aaron Ciechanover</strong>, Nobel Prize in Chemistry 2004; Technion – Israel Institute of Technology, Haifa, Israel</li>
+          <li><strong>Sir Richard John Roberts</strong>, Nobel Prize in Physiology or Medicine 1993; Northeastern University, Boston, MA, USA &amp; New England Biolabs, Ipswich, MA, USA</li>
+          <li><strong>Thomas Südhof</strong>, Nobel Prize in Physiology or Medicine 2013; Stanford University, Palo Alto, CA, USA</li>
+        </ul>
+        <p>The session was open to the public. The audience included government ministers, members of parliament, hospital and institute directors, university rectors, deans, journalists and delegates from many countries, and, particularly important to us, high school and university students. Each speaker presented the discoveries for which they were honored, followed by a moderated round table intended to inspire dialogue.</p>
+      </div>
+      <div class="photos">
+        {photos.map((p, i) => <img src={p} alt={`Nobel Spirit at the 12th ISABS Conference, photo ${i + 1}`} loading="lazy" width="1200" height="800" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <h2>Watch past sessions</h2>
+      <div class="grid grid-2 videos">
+        {nobelSpiritVideos.map((v) => (
+          <div>
+            <h3>{v.edition}</h3>
+            <YouTube id={v.video.id} title={v.video.title} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  .two .prose h2 { margin-top: 0; }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .photos img { border-radius: var(--radius); aspect-ratio: 3 / 2; object-fit: cover; }
+  .photos img:first-child { grid-column: 1 / -1; }
+  @media (max-width: 56rem) { .two { grid-template-columns: 1fr; } }
+  .videos h3 { font-size: 1.05rem; }
+</style>

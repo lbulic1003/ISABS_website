@@ -1,0 +1,45 @@
+---
+// Privacy-friendly YouTube embed: nothing is loaded from YouTube until the
+// visitor clicks play. Then the video loads from youtube-nocookie.com.
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<div class="yt" data-id={id} data-title={title}>
+  <button type="button" class="yt-play" aria-label={`Play video: ${title}`}>
+    <span class="yt-icon" aria-hidden="true">
+      <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#c8102e"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+    </span>
+    <span class="yt-title">{title}</span>
+    <span class="yt-note">Plays from YouTube</span>
+  </button>
+  <noscript><a href={`https://www.youtube.com/watch?v=${id}`}>Watch “{title}” on YouTube</a></noscript>
+</div>
+
+<script is:inline>
+  document.querySelectorAll('.yt:not([data-ready])').forEach((el) => {
+    el.dataset.ready = '1';
+    el.querySelector('.yt-play')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&rel=0`;
+      iframe.title = el.dataset.title || 'Video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      el.replaceChildren(iframe);
+    });
+  });
+</script>
+
+<style>
+  .yt { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: linear-gradient(135deg, var(--navy-deep), var(--navy)); }
+  .yt :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .yt-play {
+    position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; color: #fff; background: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 1.5rem; text-align: center;
+    font: inherit;
+  }
+  .yt-play:hover .yt-icon { transform: scale(1.08); }
+  .yt-icon { transition: transform 0.15s; }
+  .yt-title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; max-width: 30rem; line-height: 1.3; }
+  .yt-note { font-size: 0.8rem; color: #b8c6dc; }
+  noscript a { position: absolute; inset: auto 0 1rem; text-align: center; color: #fff; }
+</style>

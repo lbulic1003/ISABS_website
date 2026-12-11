@@ -1,0 +1,63 @@
+---
+import { contact, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <img class="logo" src="/img/isabs-logo.webp" width="240" height="80" alt="ISABS" loading="lazy" />
+      <p class="tagline">{site.name}. A non-profit society promoting research and education in applied biological sciences since 1997.</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <address>
+        {contact.address.map((l) => <>{l}<br /></>)}
+      </address>
+      <p>
+        <a href={contact.phoneHref}>{contact.phone}</a><br />
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      </p>
+    </div>
+    <div>
+      <h2>Society</h2>
+      <ul>
+        <li><a href="/about/">About ISABS</a></li>
+        <li><a href="/committee/">Committee</a></li>
+        <li><a href="/membership/">Membership</a></li>
+        <li><a href="/support/">Support ISABS</a></li>
+        <li><a href="/croatian-medical-journal/">Croatian Medical Journal</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Conferences</h2>
+      <ul>
+        <li><a href="/conferences/14th/">14th Conference (2026)</a></li>
+        <li><a href="/conferences/#past">Past conferences</a></li>
+        <li><a href="/nobel-spirit/">Nobel Spirit</a></li>
+        <li><a href="/news/">News</a></li>
+        <li><a href={site.archiveUrl + '/'}>Archive of the old website</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <p>© {year} International Society for Applied Biological Sciences (ISABS). All rights reserved.</p>
+    <p><a href={contact.facebook} rel="noopener">ISABS on Facebook</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy-deep); color: #c9d3e3; margin-top: 0; font-size: 0.95rem; }
+  .site-footer a { color: #fff; text-decoration: none; }
+  .site-footer a:hover { color: #fff; text-decoration: underline; }
+  .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; padding-block: 3.5rem 2.5rem; }
+  @media (max-width: 56rem) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 34rem) { .cols { grid-template-columns: 1fr; } }
+  .logo { width: 132px; background: #fff; padding: 6px 8px; border-radius: 4px; margin-bottom: 1rem; }
+  .tagline { max-width: 22rem; }
+  h2 { font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8fa2c2; margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin-bottom: 0.45rem; }
+  address { font-style: normal; margin-bottom: 1rem; }
+  .bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; border-top: 1px solid rgb(255 255 255 / 0.12); padding-block: 1.25rem; font-size: 0.85rem; }
+  .bottom p { margin: 0; }
+</style>
