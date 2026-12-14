@@ -1,0 +1,4 @@
+# This branch holds the frozen archive of the old isabs.hr, served by the hosting.
+# Netlify must never build it.
+[build]
+  ignore = "exit 0"
