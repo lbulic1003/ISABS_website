@@ -6,17 +6,16 @@
 # Server copy: /home/CPANEL_USER/pull-site.sh
 # Cron:        */5 * * * * /bin/bash $HOME/pull-site.sh >> $HOME/logs/pull-site.log 2>&1
 #
-# While testing, DEST points to the new.isabs.hr subdomain folder. At the
-# switch-over it is changed to $HOME/public_html, after the old site has been
-# moved out of public_html. Files in DEST that are not part of the site are
-# removed on each update, except .well-known and cgi-bin.
+# DEST is public_html. The old site must be moved out of public_html before
+# the first run: files in DEST that are not part of the site are removed on
+# each update, except .well-known and cgi-bin.
 
 set -euo pipefail
 
 REPO="https://github.com/lbulic1003/ISABS_website.git"
 BRANCH="deploy"
 SRC="$HOME/site-deploy"
-DEST="$HOME/new.isabs.hr"        # switch-over: "$HOME/public_html"
+DEST="$HOME/public_html"
 
 if [ ! -d "$SRC/.git" ]; then
   git clone --quiet --depth 1 --branch "$BRANCH" "$REPO" "$SRC"
