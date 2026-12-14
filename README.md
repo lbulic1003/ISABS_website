@@ -31,6 +31,8 @@ npm run build    # static output in dist/
 2. GitHub Actions builds the site into the `deploy` branch (`.github/workflows/deploy.yml`).
 3. A cron job on the ISABS hosting pulls `deploy` every 5 minutes and copies it into the website folder (`scripts/pull-site.sh`).
 
+The archive lives in the `archive` branch (a separate, frozen tree). A second cron job on the hosting copies it into the archive.isabs.hr folder (`scripts/pull-archive.sh`).
+
 Nothing connects into the hosting, so no server passwords are stored anywhere. Changes are usually live within 5–15 minutes.
 
 ## Redirects
