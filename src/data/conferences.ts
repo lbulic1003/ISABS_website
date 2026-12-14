@@ -20,6 +20,7 @@ export type Conference = {
   logo: string;
   href: string;
   docs: ConferenceDoc[];
+  video?: { id: string; poster: string }; // shown at the top of the conference page
 };
 
 const f = (n: number, name: string, label: string, size: string): ConferenceDoc => ({
@@ -48,6 +49,7 @@ export const conferences: Conference[] = [
     participants: 550, countries: 45,
     title: '13th ISABS Conference on Applied Genetics and Mayo Clinic Lectures in Translational Medicine',
     place: 'Split', dates: 'June 17–20, 2024', venue: 'Hotel Radisson Blu Resort & Spa',
+    video: { id: '5p8o7jM6TbQ', poster: '/img/hero-13th-group.webp' },
     logo: logo(13), href: href('13th'), docs: [book(13, '5.5 MB'), brochure(13, '5.4 MB')],
   },
   {

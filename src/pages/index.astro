@@ -59,7 +59,11 @@ const news = getNews().slice(0, 3); // the News section appears once there is at
         <p>Nobel Spirit is a special session of the ISABS conference for the general public. It brings Nobel Prize laureates together with students, scientists and policymakers to discuss the role of science in solving global health issues, acute regional problems such as brain drain and demographic decline, and cultural and social change.</p>
         <a class="more" href="/nobel-spirit/">More about Nobel Spirit</a>
       </div>
-      <img class="rounded" src="/img/nobel/12th-1.webp" alt="Nobel Spirit session in a Dubrovnik palace courtyard, 12th ISABS Conference" width="1200" height="800" loading="lazy" />
+      <div class="ns-photos">
+        <img class="rounded" src="/img/nobel/12th-1.webp" alt="Nobel Spirit session in a Dubrovnik palace courtyard, 12th ISABS Conference" width="1200" height="800" loading="lazy" />
+        <img class="rounded" src="/img/nobel/13th-1.webp" alt="Nobel Spirit speakers at the 13th ISABS Conference, Split, 2024" width="1200" height="800" loading="lazy" />
+        <img class="rounded" src="/img/nobel/13th-2.webp" alt="Students at the open-air Nobel Spirit session, Split, 2024" width="1200" height="800" loading="lazy" />
+      </div>
     </div>
   </section>
 
@@ -169,6 +173,9 @@ const news = getNews().slice(0, 3); // the News section appears once there is at
 
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
   .rounded { border-radius: var(--radius); }
+  .ns-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .ns-photos img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .ns-photos img:first-child { grid-column: 1 / -1; }
   @media (max-width: 52rem) { .feature, .split { grid-template-columns: 1fr; gap: 2rem; } }
 
 

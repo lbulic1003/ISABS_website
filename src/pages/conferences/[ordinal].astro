@@ -20,8 +20,9 @@ const file = files[`../../content/conferences/c${String(c.n).padStart(2, '0')}.m
 const { Content } = file;
 const sections = file.getHeadings().filter((h) => h.depth === 2);
 const isLatest = c.n === latest.n;
+const video = isLatest ? { id: latestExtras.video, poster: '/img/14th-banner.webp' } : c.video;
+if (video) sections.unshift({ depth: 2, slug: 'video', text: 'Video' });
 if (isLatest) {
-  sections.unshift({ depth: 2, slug: 'video', text: 'Video' });
   sections.push({ depth: 2, slug: 'partners-and-sponsors', text: 'Partners and sponsors' });
 }
 
@@ -61,9 +62,9 @@ const older = conferences[i + 1];
       </aside>
 
       <div class="prose conf-body">
-        {isLatest && (
+        {video && (
           <div class="top-video" id="video">
-            <YouTube id={latestExtras.video} title="ISABS 2026" poster="/img/14th-banner.webp" />
+            <YouTube id={video.id} title={`ISABS ${c.year}`} poster={video.poster} />
           </div>
         )}
 
