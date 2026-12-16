@@ -27,6 +27,7 @@ const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0
       <div class="grid grid-3 lead-cards">
         {leadership.members.map((m) => (
           <div class="card person-card">
+            {m.photo && <img class="portrait" src={m.photo} alt={m.name} width="320" height="320" loading="lazy" />}
             <p class="eyebrow">{m.role}</p>
             <h2>{m.name}</h2>
             <p class="meta">{m.affiliation}</p>
@@ -100,6 +101,7 @@ const slug = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0
 
 <style>
   .lead-cards { margin-bottom: 3rem; }
+  .portrait { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; margin-bottom: 1.1rem; }
   .person-card h2 { font-size: 1.35rem; margin-bottom: 0.4rem; }
   .person-card .eyebrow { margin-bottom: 0.4rem; }
   .h { margin-top: 3rem; }

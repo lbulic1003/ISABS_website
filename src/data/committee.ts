@@ -1,5 +1,5 @@
 // ISABS Committee, as listed on isabs.hr/committee/ (last updated June 2026).
-export type Member = { name: string; affiliation: string; role?: string; deceased?: boolean };
+export type Member = { name: string; affiliation: string; role?: string; deceased?: boolean; photo?: string };
 export type Group = { title: string; members: Member[] };
 
 export const committee: Group[] = [
@@ -8,7 +8,7 @@ export const committee: Group[] = [
     "members": [
       {
         "name": "Dragan Primorac",
-        "affiliation": "ISABS & St. Catherine Specialty Hospital, Zagreb, Croatia; Universities of Split, Osijek and Rijeka, Croatia; Eberly College of Science, The Pennsylvania State University, University Park, State College, PA, USA; The Henry C. Lee College of Criminal Justice and Forensic Sciences, University of New Haven, West Haven, CT, USA; Regiomed Kliniken, Coburg, Germany"
+        "affiliation": "ISABS & St. Catherine Specialty Hospital, Zagreb, Croatia; Universities of Split, Osijek and Rijeka, Croatia; Eberly College of Science, The Pennsylvania State University, University Park, State College, PA, USA; The Henry C. Lee College of Criminal Justice and Forensic Sciences, University of New Haven, West Haven, CT, USA; Sana Kliniken, Coburg, Germany; School of Medicine, University of Pittsburgh, Pittsburgh, PA, USA"
       },
       {
         "name": "Moses Schanfield",
@@ -26,18 +26,21 @@ export const committee: Group[] = [
     "members": [
       {
         "name": "Dragan Primorac",
-        "affiliation": "ISABS & St. Catherine Specialty Hospital, Zagreb, Croatia; Universities of Split, Osijek and Rijeka, Croatia; Eberly College of Science, The Pennsylvania State University, University Park, State College, PA, USA; The Henry C. Lee College of Criminal Justice and Forensic Sciences, University of New Haven, West Haven, CT, USA; Regiomed Kliniken, Coburg, Germany",
-        "role": "President"
+        "affiliation": "ISABS & St. Catherine Specialty Hospital, Zagreb, Croatia; Universities of Split, Osijek and Rijeka, Croatia; Eberly College of Science, The Pennsylvania State University, University Park, State College, PA, USA; The Henry C. Lee College of Criminal Justice and Forensic Sciences, University of New Haven, West Haven, CT, USA; Sana Kliniken, Coburg, Germany; School of Medicine, University of Pittsburgh, Pittsburgh, PA, USA",
+        "role": "President",
+        "photo": "/img/people/dragan-primorac.webp"
       },
       {
         "name": "Gordan Lauc",
         "affiliation": "Faculty of Pharmacy and Biochemistry, University of Zagreb and Genos Ltd, Zagreb, Croatia",
-        "role": "Vice President"
+        "role": "Vice President",
+        "photo": "/img/people/gordan-lauc.webp"
       },
       {
         "name": "Petar Projić",
         "affiliation": "International Center for Applied Biological Research, Zagreb, Croatia",
-        "role": "Secretary-General"
+        "role": "Secretary-General",
+        "photo": "/img/people/petar-projic.webp"
       }
     ]
   },
@@ -63,18 +66,19 @@ export const committee: Group[] = [
     "title": "Croatian Medical Journal",
     "members": [
       {
-        "name": "Svjetlana Kalanj Bognar",
-        "affiliation": "School of Medicine, University of Zagreb, Zagreb, Croatia"
-      },
-      {
-        "name": "Hrvoje Barić",
-        "affiliation": "University Hospital Center Zagreb, Zagreb, Croatia"
+        "name": "Mario Šekerija",
+        "affiliation": "Croatian Institute of Public Health (HZJZ), Zagreb, Croatia"
       }
     ]
   },
   {
     "title": "Molecular and Cellular Medicine Committee",
     "members": [
+      {
+        "name": "Parth Shah",
+        "affiliation": "Dartmouth Health, Lebanon, NH, USA",
+        "role": "Chair"
+      },
       {
         "name": "Anthony Atala",
         "affiliation": "Wake Forest Institute For Regenerative Medicine, Winston-Salem, NC, USA"
@@ -89,7 +93,8 @@ export const committee: Group[] = [
       },
       {
         "name": "Francis Glorieux",
-        "affiliation": "Genetics Unit, Shriners Hospital for Children and McGill University, Montreal, QC, Canada"
+        "affiliation": "Genetics Unit, Shriners Hospital for Children and McGill University, Montreal, QC, Canada",
+        "deceased": true
       },
       {
         "name": "Robert Huber",
@@ -113,7 +118,8 @@ export const committee: Group[] = [
       },
       {
         "name": "Ada Yonath",
-        "affiliation": "Nobel Prize in Chemistry 2009; Weizmann Institute of Science, Rehovot, Israel"
+        "affiliation": "Nobel Prize in Chemistry 2009; Weizmann Institute of Science, Rehovot, Israel",
+        "deceased": true
       }
     ]
   },
@@ -321,7 +327,7 @@ export const committee: Group[] = [
     "members": [
       {
         "name": "Dragan Primorac",
-        "affiliation": "ISABS & St. Catherine Specialty Hospital, Zagreb, Croatia; Universities of Split, Osijek and Rijeka, Croatia; Eberly College of Science, The Pennsylvania State University, University Park, State College, PA, USA; The Henry C. Lee College of Criminal Justice and Forensic Sciences, University of New Haven, West Haven, CT, USA; Regiomed Kliniken, Coburg, Germany",
+        "affiliation": "ISABS & St. Catherine Specialty Hospital, Zagreb, Croatia; Universities of Split, Osijek and Rijeka, Croatia; Eberly College of Science, The Pennsylvania State University, University Park, State College, PA, USA; The Henry C. Lee College of Criminal Justice and Forensic Sciences, University of New Haven, West Haven, CT, USA; Sana Kliniken, Coburg, Germany; School of Medicine, University of Pittsburgh, Pittsburgh, PA, USA",
         "role": "Chair"
       },
       {
