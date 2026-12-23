@@ -6,16 +6,23 @@
 # Server copy: /home/CPANEL_USER/pull-site.sh
 # Cron:        */5 * * * * /bin/bash $HOME/pull-site.sh >> $HOME/logs/pull-site.log 2>&1
 #
-# DEST is public_html. The old site must be moved out of public_html before
-# the first run: files in DEST that are not part of the site are removed on
-# each update, except .well-known and cgi-bin.
+# isabs.hr is an addon domain on a shared cPanel account: its web folder is
+# public_html/isabs.hr (public_html itself belongs to another domain). The old
+# site must be moved out of DEST before the first run: files in DEST that are
+# not part of the site are removed on each update, except .well-known and cgi-bin.
 
 set -euo pipefail
 
 REPO="https://github.com/lbulic1003/ISABS_website.git"
 BRANCH="deploy"
 SRC="$HOME/site-deploy"
-DEST="$HOME/public_html"
+DEST="$HOME/public_html/isabs.hr"
+
+# Safety: this cPanel account hosts several domains under public_html. Only
+# ever publish into a folder of its own, never into public_html itself.
+case "$DEST" in
+  "$HOME"|"$HOME/"|"$HOME/public_html"|"$HOME/public_html/") echo "$(date '+%Y-%m-%d %H:%M:%S') REFUSED: DEST is $DEST"; exit 1 ;;
+esac
 
 if [ ! -d "$SRC/.git" ]; then
   git clone --quiet --depth 1 --branch "$BRANCH" "$REPO" "$SRC"

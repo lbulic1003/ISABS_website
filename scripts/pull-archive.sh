@@ -16,6 +16,12 @@ BRANCH="archive"
 SRC="$HOME/archive-deploy"
 DEST="$HOME/archive.isabs.hr"
 
+# Safety: this cPanel account hosts several domains under public_html. Only
+# ever publish into a folder of its own, never into public_html itself.
+case "$DEST" in
+  "$HOME"|"$HOME/"|"$HOME/public_html"|"$HOME/public_html/") echo "$(date '+%Y-%m-%d %H:%M:%S') REFUSED: DEST is $DEST"; exit 1 ;;
+esac
+
 if [ ! -d "$SRC/.git" ]; then
   git clone --quiet --depth 1 --branch "$BRANCH" "$REPO" "$SRC"
   FORCE=1
