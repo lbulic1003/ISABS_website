@@ -124,6 +124,13 @@ RewriteRule ^ https://%{{HTTP_HOST}}%{{REQUEST_URI}} [R=301,L]
 RewriteCond %{{HTTP_HOST}} ^www\\.{esc}$ [NC]
 RewriteRule ^ https://{DOMAIN}%{{REQUEST_URI}} [R=301,L]
 
+# Anything that exists on the new site is served as is (like Netlify's
+# redirect shadowing). The old site's folders (img/, doc/ ...) share names
+# with new ones, so this must come before the redirects below.
+RewriteCond %{{REQUEST_FILENAME}} -f [OR]
+RewriteCond %{{REQUEST_FILENAME}} -d
+RewriteRule ^ - [L]
+
 # Old WordPress URLs -> new pages or archive.isabs.hr (mirrored in public/_redirects for Netlify)
 {chr(10).join(ht)}
 </IfModule>

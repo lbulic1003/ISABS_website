@@ -10,6 +10,13 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.isabs\.hr$ [NC]
 RewriteRule ^ https://isabs.hr%{REQUEST_URI} [R=301,L]
 
+# Anything that exists on the new site is served as is (like Netlify's
+# redirect shadowing). The old site's folders (img/, doc/ ...) share names
+# with new ones, so this must come before the redirects below.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
 # Old WordPress URLs -> new pages or archive.isabs.hr (mirrored in public/_redirects for Netlify)
 RewriteRule ^10th\-isabs\-conference\-2/?$ /conferences/10th/ [R=301,L]
 RewriteRule ^10th\-isabs\-conference/?$ /conferences/10th/ [R=301,L]
