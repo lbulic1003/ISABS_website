@@ -2,9 +2,18 @@
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import YouTube from '../../components/YouTube.astro';
+import type { MarkdownInstance } from 'astro';
 import { pressByYear, pressVideos } from '../../data/press';
 
-const empty = pressByYear.length === 0 && pressVideos.length === 0;
+// Media features with a write-up: Markdown files in src/content/press/
+// (frontmatter: title, date, source, url of the original article).
+type FM = { title: string; date: string | Date; source: string; url: string };
+const fmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const features = Object.values(import.meta.glob<MarkdownInstance<FM>>('../../content/press/*.md', { eager: true }))
+  .map((m) => ({ ...m.frontmatter, d: new Date(m.frontmatter.date), Content: m.Content }))
+  .sort((a, b) => b.d.getTime() - a.d.getTime());
+
+const empty = features.length === 0 && pressByYear.length === 0 && pressVideos.length === 0;
 ---
 <Base title="ISABS in the media" description="Articles, interviews and TV coverage of ISABS and its conferences.">
   <PageHeader eyebrow="News & Media" title="ISABS in the media" lead="Articles, interviews and TV coverage of ISABS and its conferences." />
@@ -12,6 +21,15 @@ const empty = pressByYear.length === 0 && pressVideos.length === 0;
   <section class="section">
     <div class="wrap">
       {empty && <p class="empty">Media coverage will be listed here.</p>}
+
+      {features.map((f) => (
+        <article class="feature prose">
+          <p class="meta">{fmt.format(f.d)} · {f.source}</p>
+          <h2><a href={f.url} rel="noopener">{f.title}</a></h2>
+          <f.Content />
+          <p class="source"><a href={f.url} rel="noopener">Read the original article in {f.source} →</a></p>
+        </article>
+      ))}
 
       {pressVideos.length > 0 && (
         <>
@@ -39,6 +57,12 @@ const empty = pressByYear.length === 0 && pressVideos.length === 0;
 
 <style>
   .empty { color: var(--muted); font-size: 1.1rem; }
+  .feature + .feature { margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--line, #e3e7ee); }
+  .feature .meta { color: var(--red); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .feature h2 { margin-top: 0; }
+  .feature h2 a { color: inherit; text-decoration: none; }
+  .feature h2 a:hover { color: var(--red); }
+  .feature .source { margin-top: 1.5rem; font-weight: 600; }
   .articles-h { margin-top: 3rem; }
   .year h3 { margin-top: 1.5rem; }
   .articles { padding-left: 1.1em; margin: 0; }
